@@ -40,14 +40,14 @@ window.LA = (() => {
     const text=(x,y,t,col='ink',size=16)=>E('text',{x,y,text:t,fill:C[col],class:'t-print','font-size':size});
     const line=(a,b,col='graphite',dash)=>E('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:C[col],'stroke-width':2,...(dash?{'stroke-dasharray':'5 4'}:{})});
     const W=k.narrow?340:700, O=k.narrow?{x:15,y:345}:{x:375,y:65};
-    const headingWords=s.headline.split(' ');let headingLine='',headingLines=[];for(const word of headingWords){if((headingLine+' '+word).trim().length>38){headingLines.push(headingLine);headingLine=word}else headingLine=(headingLine+' '+word).trim();}if(headingLine)headingLines.push(headingLine);headingLines.forEach((t,i)=>text(14,23+i*19,t,'ink',16));
+    const headingWords=s.headline.split(' '),headingLimit=k.narrow?28:38;let headingLine='',headingLines=[];for(const word of headingWords){if((headingLine+' '+word).trim().length>headingLimit){headingLines.push(headingLine);headingLine=word}else headingLine=(headingLine+' '+word).trim();}if(headingLine)headingLines.push(headingLine);headingLines.forEach((t,i)=>text(14,23+i*19,t,'ink',16));
     if(s.kind==='plane'){
       const arrows=s.arrows||[],all=[...arrows.map(a=>a.v),...(s.lines||[]).flatMap(a=>[a.a,a.b]),...(s.curve||[]),...(s.polygon||[]),...(s.path||[])];
       let bound=Math.max(3,...all.flatMap(a=>a.map(Math.abs))); bound=Math.ceil(bound*1.12);
       const gridStep=Math.max(1,Math.ceil(bound/4));
       const z=108/bound,xy=a=>[170+a[0]*z,178-a[1]*z];
       for(let i=-Math.floor(bound/gridStep)*gridStep;i<=bound;i+=gridStep){line(xy([i,-bound]),xy([i,bound]),'graphite',true);line(xy([-bound,i]),xy([bound,i]),'graphite',true)}
-      line(xy([-bound,0]),xy([bound,0]),'ink');line(xy([0,-bound]),xy([0,bound]),'ink');text(294,197,'x');text(180,54,'y');text(176,198,'0');
+      line(xy([-bound,0]),xy([bound,0]),'ink');line(xy([0,-bound]),xy([0,bound]),'ink');text(294,197,'x');text(180,k.narrow?66:54,'y');text(176,198,'0');
       if(s.polygon)E('polygon',{points:s.polygon.map(xy).map(a=>a.join(',')).join(' '),fill:'var(--highlight)',stroke:C.blue,'stroke-width':2});
       if(s.curve)E('polyline',{points:s.curve.map(xy).map(a=>a.join(',')).join(' '),fill:'none',stroke:C.blue,'stroke-width':3});
       for(const l of s.lines||[])line(xy(l.a),xy(l.b),l.tone||'blue');
@@ -74,7 +74,7 @@ window.LA = (() => {
       text(37,326,'Unit-circle directions: sign of q','graphite',14);text(182,62,'y');text(300,190,'x');
     }
     s.rows.forEach((row,i)=>{text(O.x,O.y+i*51,row[0],'graphite',14);let value=row[1]; if(value.length>29){let cut=value.lastIndexOf(' ',27); if(cut<8)cut=27;text(O.x,O.y+21+i*51,value.slice(0,cut),'ink',16);text(O.x,O.y+39+i*51,value.slice(cut).trim(),'ink',15)}else text(O.x,O.y+23+i*51,value,'ink',17)});
-    const fy=k.narrow?600:315; let words=s.foot.split(' '),a='',lines=[];for(const w of words){if((a+' '+w).trim().length>36){lines.push(a);a=w}else a=(a+' '+w).trim()}if(a)lines.push(a);lines.forEach((t,i)=>text(O.x,fy+i*20,t,'graphite',14));
+    const fy=k.narrow?600:315; let words=s.foot.split(' '),a='',lines=[],footLimit=k.narrow?28:33;for(const w of words){if((a+' '+w).trim().length>footLimit){lines.push(a);a=w}else a=(a+' '+w).trim()}if(a)lines.push(a);lines.forEach((t,i)=>text(O.x,fy+i*20,t,'graphite',14));
   }
   const params=(spec)=>Object.fromEntries(Object.entries(spec).map(([name,p])=>[name,{label:p[0],min:p[1],max:p[2],step:p[3],value:p[4],fmt:p[5]||f}]));
   function lesson(d){

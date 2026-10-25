@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .DS_Store
 src/*preview.html
+videos/
+guide/qa/
+guide/qa-results.json

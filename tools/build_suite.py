@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build reviewed original course sources through the installed Teacher tools."""
-import argparse, datetime, hashlib, json, os, subprocess, sys, time
+import argparse, datetime, hashlib, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +24,9 @@ def main():
         if a.only and slug not in a.only:
             continue
         out = ROOT/'deliverables/lessons'/slug; out.mkdir(parents=True, exist_ok=True)
-        page = out/'explorer.html'; video = out/'lesson.mp4'
+        source_dir = ROOT/'deliverables/source-pages'/slug
+        source_dir.mkdir(parents=True, exist_ok=True)
+        page = source_dir/'explorer.html'; video = out/'lesson.mp4'
         cmds = {
             'build': [sys.executable, str(EXP/'build.py'), str(source), '--include', str(shared), '-o', str(page)],
             'test': [NODE, str(EXP/'test_lesson.mjs'), str(page)],
@@ -41,6 +43,15 @@ def main():
                 record.update(returncode=r.returncode, stdout=r.stdout, stderr=r.stderr)
             except subprocess.TimeoutExpired as exc:
                 record.update(returncode=124, timeout=True, stdout=str(exc.stdout or ''), stderr=str(exc.stderr or ''))
+            if record['returncode'] == 0 and phase == 'export':
+                # The course map's normal build discovers these authored videos.
+                videos = ROOT/'videos'; videos.mkdir(exist_ok=True)
+                record['courseVideoCopies'] = []
+                for suffix in ['.mp4', '.vtt', '.timing.json']:
+                    source_media = out/('lesson'+suffix)
+                    destination = videos/(slug+suffix)
+                    shutil.copy2(source_media, destination)
+                    record['courseVideoCopies'].append({'path': str(destination), 'sha256': sha(destination)})
             record['seconds'] = time.monotonic()-start
             (logs/f'{slug}-{phase}-{stamp}.json').write_text(json.dumps(record, indent=2)+'\n')
             results.append({k:record[k] for k in ['lesson','phase','returncode','seconds','sourceSha256','sharedSha256']})
