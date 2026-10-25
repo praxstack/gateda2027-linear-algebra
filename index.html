@@ -17,6 +17,7 @@
   --paper: var(--rt-bg) !important;
   --paper-2: var(--rt-panel) !important;
   --card: var(--rt-panel) !important;
+  --wash: var(--rt-panel) !important;
   --ink: var(--rt-ink) !important;
   --ink-2: var(--rt-muted) !important;
   --muted: var(--rt-muted) !important;
@@ -44,7 +45,7 @@
   --hl-blend: normal !important;
 }
 :root[data-reading-theme] body { background-color: var(--paper); color: var(--ink); }
-:root[data-reading-theme] a { color: var(--accent); }
+:root[data-reading-theme] a:not(.nb-btn-primary) { color: var(--accent); }
 /* Hide only the notebook's known Board button while a custom theme owns color. */
 :root[data-reading-theme] [title="Switch between paper, chalkboard, and following your theme"] { display: none !important; }
 .rt-launch, .rt-dialog {
@@ -125,7 +126,7 @@
     if (current) url.searchParams.set("theme", current);
     else url.searchParams.delete("theme");
     // Absolute URLs also work when the authored page uses a <base> element.
-    if (anchor.href !== url.href) anchor.setAttribute("href", url.href);
+    if (anchor.getAttribute("href") !== url.href) anchor.setAttribute("href", url.href);
   };
   const updateLinks = () => document.querySelectorAll("a[href]").forEach(updateLink);
   const apply = (id, { updateURL = true } = {}) => {
