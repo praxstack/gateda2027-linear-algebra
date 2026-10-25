@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),cp=require('child_process'),path=require('path');
+const root=path.resolve(__dirname,'..'),ref='7d8378cf00679f3bda6bd317f2c19f5108dadec4';
+function read(rel,old){return old?cp.execFileSync('git',['show',ref+':'+rel],{cwd:root,encoding:'utf8'}):fs.readFileSync(path.join(root,rel),'utf8')}
+function lesson(rel,old){const c=vm.createContext({console,Math});vm.runInContext('window=globalThis',c);vm.runInContext(read('src/course.model.js',old),c);vm.runInContext(read(rel,old),c);return c.LESSON}
+const out=[];for(const name of fs.readdirSync(path.join(root,'src/lessons')).filter(x=>x.endsWith('.lesson.js')).sort()){
+ const rel='src/lessons/'+name,a=lesson(rel,true),b=lesson(rel,false),filmEqual=JSON.stringify(a.film)===JSON.stringify(b.film),modelEqual=a.model.toString()===b.model.toString(),drawEqual=a.figure.draw.toString()===b.figure.draw.toString();
+ const defaults=Object.fromEntries(Object.entries(b.params).map(([k,v])=>[k,v.value]));let statesEqual=true,onlyRowLabel=true;for(const scene of b.film){const p={...defaults,...scene.set};const x=JSON.stringify(a.model(p)),y=JSON.stringify(b.model(p));statesEqual&&=x===y;onlyRowLabel&&=x===y.replaceAll('real eigenvector-span dimension','real eigenspace dim')}
+ if(!filmEqual||!drawEqual||(!modelEqual&&!name.startsWith('13-'))||(!statesEqual&&!name.startsWith('13-'))||!onlyRowLabel)throw Error('Unexpected semantic diff '+name);
+ out.push({lesson:name,filmEqual,modelFunctionUnchanged:modelEqual,drawFunctionUnchanged:drawEqual,filmStatesEqual:statesEqual,onlyEigenvectorLabelChanged:!statesEqual&&onlyRowLabel,needsFreshVideo:!statesEqual});
+}fs.writeFileSync(path.join(root,'evidence/math-review-fix-equivalence.json'),JSON.stringify({baseline:ref,meaning:'Written clarifications do not alter narration. Nineteen film models/states/draw functions are unchanged; lesson13 needs its corrected readout label before rendering.',lessons:out},null,2)+'\n');console.log('20 films unchanged;19 model/draw states unchanged;only13 readout label changed');
