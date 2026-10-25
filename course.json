@@ -1,0 +1,370 @@
+{
+  "id": "gate-da-2027-linear-algebra",
+  "title": "GATE DA 2027 · Linear Algebra",
+  "subtitle": "20 connected mechanism-first lessons; all practice is original GATE-style.",
+  "level": "Real finite-dimensional linear algebra",
+  "prereqs": [],
+  "shared": [
+    "src/course.model.js"
+  ],
+  "lessons": [
+    {
+      "id": "01-vectors",
+      "file": "src/lessons/01-vectors.lesson.js",
+      "title": "Vectors and linear combinations",
+      "needs": [],
+      "summary": "Build a target by scaling directions, then adding displacements.",
+      "formats": {
+        "explorer": "deliverables/lessons/01-vectors/explorer.html",
+        "still": "deliverables/lessons/01-vectors/still.html",
+        "qa": "deliverables/lessons/01-vectors/qa.html",
+        "cards": "deliverables/lessons/01-vectors/cards.html",
+        "static": "deliverables/lessons/01-vectors/static.html",
+        "video": "deliverables/lessons/01-vectors/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/01-vectors/interactive-video.html"
+      }
+    },
+    {
+      "id": "02-vector-spaces",
+      "file": "src/lessons/02-vector-spaces.lesson.js",
+      "title": "Vector spaces",
+      "needs": [
+        "01-vectors"
+      ],
+      "summary": "Choose a set, a field and operations that stay inside the set.",
+      "formats": {
+        "explorer": "deliverables/lessons/02-vector-spaces/explorer.html",
+        "still": "deliverables/lessons/02-vector-spaces/still.html",
+        "qa": "deliverables/lessons/02-vector-spaces/qa.html",
+        "cards": "deliverables/lessons/02-vector-spaces/cards.html",
+        "static": "deliverables/lessons/02-vector-spaces/static.html",
+        "video": "deliverables/lessons/02-vector-spaces/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/02-vector-spaces/interactive-video.html"
+      }
+    },
+    {
+      "id": "03-subspaces",
+      "file": "src/lessons/03-subspaces.lesson.js",
+      "title": "Subspaces and closure",
+      "needs": [
+        "02-vector-spaces"
+      ],
+      "summary": "A subset survives every linear combination, or one counterexample rejects it.",
+      "formats": {
+        "explorer": "deliverables/lessons/03-subspaces/explorer.html",
+        "still": "deliverables/lessons/03-subspaces/still.html",
+        "qa": "deliverables/lessons/03-subspaces/qa.html",
+        "cards": "deliverables/lessons/03-subspaces/cards.html",
+        "static": "deliverables/lessons/03-subspaces/static.html",
+        "video": "deliverables/lessons/03-subspaces/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/03-subspaces/interactive-video.html"
+      }
+    },
+    {
+      "id": "04-dependence",
+      "file": "src/lessons/04-dependence.lesson.js",
+      "title": "Dependence and independence",
+      "needs": [
+        "03-subspaces"
+      ],
+      "summary": "Can a nontrivial combination cancel to zero?",
+      "formats": {
+        "explorer": "deliverables/lessons/04-dependence/explorer.html",
+        "still": "deliverables/lessons/04-dependence/still.html",
+        "qa": "deliverables/lessons/04-dependence/qa.html",
+        "cards": "deliverables/lessons/04-dependence/cards.html",
+        "static": "deliverables/lessons/04-dependence/static.html",
+        "video": "deliverables/lessons/04-dependence/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/04-dependence/interactive-video.html"
+      }
+    },
+    {
+      "id": "05-basis-dimension",
+      "file": "src/lessons/05-basis-dimension.lesson.js",
+      "title": "Basis, dimension and coordinates",
+      "needs": [
+        "04-dependence"
+      ],
+      "summary": "An independent spanning set gives every vector one address.",
+      "formats": {
+        "explorer": "deliverables/lessons/05-basis-dimension/explorer.html",
+        "still": "deliverables/lessons/05-basis-dimension/still.html",
+        "qa": "deliverables/lessons/05-basis-dimension/qa.html",
+        "cards": "deliverables/lessons/05-basis-dimension/cards.html",
+        "static": "deliverables/lessons/05-basis-dimension/static.html",
+        "video": "deliverables/lessons/05-basis-dimension/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/05-basis-dimension/interactive-video.html"
+      }
+    },
+    {
+      "id": "06-matrices-maps",
+      "file": "src/lessons/06-matrices-maps.lesson.js",
+      "title": "Matrices as linear maps",
+      "needs": [
+        "05-basis-dimension"
+      ],
+      "summary": "The columns tell you where the input basis vectors go.",
+      "formats": {
+        "explorer": "deliverables/lessons/06-matrices-maps/explorer.html",
+        "still": "deliverables/lessons/06-matrices-maps/still.html",
+        "qa": "deliverables/lessons/06-matrices-maps/qa.html",
+        "cards": "deliverables/lessons/06-matrices-maps/cards.html",
+        "static": "deliverables/lessons/06-matrices-maps/static.html",
+        "video": "deliverables/lessons/06-matrices-maps/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/06-matrices-maps/interactive-video.html"
+      }
+    },
+    {
+      "id": "07-special-block-matrices",
+      "file": "src/lessons/07-special-block-matrices.lesson.js",
+      "title": "Special and partitioned matrices",
+      "needs": [
+        "06-matrices-maps"
+      ],
+      "summary": "Structure is useful only when dimensions and product order are preserved.",
+      "formats": {
+        "explorer": "deliverables/lessons/07-special-block-matrices/explorer.html",
+        "still": "deliverables/lessons/07-special-block-matrices/still.html",
+        "qa": "deliverables/lessons/07-special-block-matrices/qa.html",
+        "cards": "deliverables/lessons/07-special-block-matrices/cards.html",
+        "static": "deliverables/lessons/07-special-block-matrices/static.html",
+        "video": "deliverables/lessons/07-special-block-matrices/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/07-special-block-matrices/interactive-video.html"
+      }
+    },
+    {
+      "id": "08-systems",
+      "file": "src/lessons/08-systems.lesson.js",
+      "title": "Systems and solution geometry",
+      "needs": [
+        "07-special-block-matrices"
+      ],
+      "summary": "Consistency asks whether the target belongs to the column space.",
+      "formats": {
+        "explorer": "deliverables/lessons/08-systems/explorer.html",
+        "still": "deliverables/lessons/08-systems/still.html",
+        "qa": "deliverables/lessons/08-systems/qa.html",
+        "cards": "deliverables/lessons/08-systems/cards.html",
+        "static": "deliverables/lessons/08-systems/static.html",
+        "video": "deliverables/lessons/08-systems/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/08-systems/interactive-video.html"
+      }
+    },
+    {
+      "id": "09-gaussian-elimination",
+      "file": "src/lessons/09-gaussian-elimination.lesson.js",
+      "title": "Gaussian elimination",
+      "needs": [
+        "08-systems"
+      ],
+      "summary": "Reversible row operations expose pivots, contradictions and free variables.",
+      "formats": {
+        "explorer": "deliverables/lessons/09-gaussian-elimination/explorer.html",
+        "still": "deliverables/lessons/09-gaussian-elimination/still.html",
+        "qa": "deliverables/lessons/09-gaussian-elimination/qa.html",
+        "cards": "deliverables/lessons/09-gaussian-elimination/cards.html",
+        "static": "deliverables/lessons/09-gaussian-elimination/static.html",
+        "video": "deliverables/lessons/09-gaussian-elimination/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/09-gaussian-elimination/interactive-video.html"
+      }
+    },
+    {
+      "id": "10-rank-nullity",
+      "file": "src/lessons/10-rank-nullity.lesson.js",
+      "title": "Rank and nullity",
+      "needs": [
+        "09-gaussian-elimination"
+      ],
+      "summary": "Count surviving output directions and invisible input freedoms.",
+      "formats": {
+        "explorer": "deliverables/lessons/10-rank-nullity/explorer.html",
+        "still": "deliverables/lessons/10-rank-nullity/still.html",
+        "qa": "deliverables/lessons/10-rank-nullity/qa.html",
+        "cards": "deliverables/lessons/10-rank-nullity/cards.html",
+        "static": "deliverables/lessons/10-rank-nullity/static.html",
+        "video": "deliverables/lessons/10-rank-nullity/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/10-rank-nullity/interactive-video.html"
+      }
+    },
+    {
+      "id": "11-determinants",
+      "file": "src/lessons/11-determinants.lesson.js",
+      "title": "Determinants and orientation",
+      "needs": [
+        "10-rank-nullity"
+      ],
+      "summary": "A square matrix scales signed area or volume.",
+      "formats": {
+        "explorer": "deliverables/lessons/11-determinants/explorer.html",
+        "still": "deliverables/lessons/11-determinants/still.html",
+        "qa": "deliverables/lessons/11-determinants/qa.html",
+        "cards": "deliverables/lessons/11-determinants/cards.html",
+        "static": "deliverables/lessons/11-determinants/static.html",
+        "video": "deliverables/lessons/11-determinants/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/11-determinants/interactive-video.html"
+      }
+    },
+    {
+      "id": "12-eigenvalues",
+      "file": "src/lessons/12-eigenvalues.lesson.js",
+      "title": "Eigenvalues through singular shifts",
+      "needs": [
+        "11-determinants"
+      ],
+      "summary": "Subtract a scalar identity until a nonzero direction disappears.",
+      "formats": {
+        "explorer": "deliverables/lessons/12-eigenvalues/explorer.html",
+        "still": "deliverables/lessons/12-eigenvalues/still.html",
+        "qa": "deliverables/lessons/12-eigenvalues/qa.html",
+        "cards": "deliverables/lessons/12-eigenvalues/cards.html",
+        "static": "deliverables/lessons/12-eigenvalues/static.html",
+        "video": "deliverables/lessons/12-eigenvalues/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/12-eigenvalues/interactive-video.html"
+      }
+    },
+    {
+      "id": "13-eigenvectors-diagonalization",
+      "file": "src/lessons/13-eigenvectors-diagonalization.lesson.js",
+      "title": "Eigenvectors and diagonalization",
+      "needs": [
+        "12-eigenvalues"
+      ],
+      "summary": "A basis of eigenvectors turns a map into independent scalar actions.",
+      "formats": {
+        "explorer": "deliverables/lessons/13-eigenvectors-diagonalization/explorer.html",
+        "still": "deliverables/lessons/13-eigenvectors-diagonalization/still.html",
+        "qa": "deliverables/lessons/13-eigenvectors-diagonalization/qa.html",
+        "cards": "deliverables/lessons/13-eigenvectors-diagonalization/cards.html",
+        "static": "deliverables/lessons/13-eigenvectors-diagonalization/static.html",
+        "video": "deliverables/lessons/13-eigenvectors-diagonalization/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/13-eigenvectors-diagonalization/interactive-video.html"
+      }
+    },
+    {
+      "id": "14-orthogonality",
+      "file": "src/lessons/14-orthogonality.lesson.js",
+      "title": "Orthogonality and orthonormal bases",
+      "needs": [
+        "13-eigenvectors-diagonalization"
+      ],
+      "summary": "Perpendicular unit directions make coordinates independent and lengths stable.",
+      "formats": {
+        "explorer": "deliverables/lessons/14-orthogonality/explorer.html",
+        "still": "deliverables/lessons/14-orthogonality/still.html",
+        "qa": "deliverables/lessons/14-orthogonality/qa.html",
+        "cards": "deliverables/lessons/14-orthogonality/cards.html",
+        "static": "deliverables/lessons/14-orthogonality/static.html",
+        "video": "deliverables/lessons/14-orthogonality/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/14-orthogonality/interactive-video.html"
+      }
+    },
+    {
+      "id": "15-projections",
+      "file": "src/lessons/15-projections.lesson.js",
+      "title": "Projections and least squares",
+      "needs": [
+        "14-orthogonality"
+      ],
+      "summary": "Choose the attainable vector whose residual is perpendicular to the space.",
+      "formats": {
+        "explorer": "deliverables/lessons/15-projections/explorer.html",
+        "still": "deliverables/lessons/15-projections/still.html",
+        "qa": "deliverables/lessons/15-projections/qa.html",
+        "cards": "deliverables/lessons/15-projections/cards.html",
+        "static": "deliverables/lessons/15-projections/static.html",
+        "video": "deliverables/lessons/15-projections/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/15-projections/interactive-video.html"
+      }
+    },
+    {
+      "id": "16-projection-idempotent",
+      "file": "src/lessons/16-projection-idempotent.lesson.js",
+      "title": "Projection and idempotent matrices",
+      "needs": [
+        "15-projections"
+      ],
+      "summary": "Landing once on the range is different from landing perpendicularly.",
+      "formats": {
+        "explorer": "deliverables/lessons/16-projection-idempotent/explorer.html",
+        "still": "deliverables/lessons/16-projection-idempotent/still.html",
+        "qa": "deliverables/lessons/16-projection-idempotent/qa.html",
+        "cards": "deliverables/lessons/16-projection-idempotent/cards.html",
+        "static": "deliverables/lessons/16-projection-idempotent/static.html",
+        "video": "deliverables/lessons/16-projection-idempotent/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/16-projection-idempotent/interactive-video.html"
+      }
+    },
+    {
+      "id": "17-quadratic-forms",
+      "file": "src/lessons/17-quadratic-forms.lesson.js",
+      "title": "Quadratic forms and definiteness",
+      "needs": [
+        "16-projection-idempotent"
+      ],
+      "summary": "The signs in every direction decide whether the origin is a bowl, flat or saddle.",
+      "formats": {
+        "explorer": "deliverables/lessons/17-quadratic-forms/explorer.html",
+        "still": "deliverables/lessons/17-quadratic-forms/still.html",
+        "qa": "deliverables/lessons/17-quadratic-forms/qa.html",
+        "cards": "deliverables/lessons/17-quadratic-forms/cards.html",
+        "static": "deliverables/lessons/17-quadratic-forms/static.html",
+        "video": "deliverables/lessons/17-quadratic-forms/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/17-quadratic-forms/interactive-video.html"
+      }
+    },
+    {
+      "id": "18-lu-decomposition",
+      "file": "src/lessons/18-lu-decomposition.lesson.js",
+      "title": "LU decomposition and pivoting",
+      "needs": [
+        "17-quadratic-forms"
+      ],
+      "summary": "Record elimination multipliers, then reuse the factors.",
+      "formats": {
+        "explorer": "deliverables/lessons/18-lu-decomposition/explorer.html",
+        "still": "deliverables/lessons/18-lu-decomposition/still.html",
+        "qa": "deliverables/lessons/18-lu-decomposition/qa.html",
+        "cards": "deliverables/lessons/18-lu-decomposition/cards.html",
+        "static": "deliverables/lessons/18-lu-decomposition/static.html",
+        "video": "deliverables/lessons/18-lu-decomposition/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/18-lu-decomposition/interactive-video.html"
+      }
+    },
+    {
+      "id": "19-svd",
+      "file": "src/lessons/19-svd.lesson.js",
+      "title": "Singular value decomposition",
+      "needs": [
+        "18-lu-decomposition"
+      ],
+      "summary": "Every real matrix becomes orthogonal directions, nonnegative stretches, then orthogonal directions.",
+      "formats": {
+        "explorer": "deliverables/lessons/19-svd/explorer.html",
+        "still": "deliverables/lessons/19-svd/still.html",
+        "qa": "deliverables/lessons/19-svd/qa.html",
+        "cards": "deliverables/lessons/19-svd/cards.html",
+        "static": "deliverables/lessons/19-svd/static.html",
+        "video": "deliverables/lessons/19-svd/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/19-svd/interactive-video.html"
+      }
+    },
+    {
+      "id": "20-synthesis",
+      "file": "src/lessons/20-synthesis.lesson.js",
+      "title": "Synthesis and original exam practice",
+      "needs": [
+        "19-svd"
+      ],
+      "summary": "Identify the question, check hypotheses, choose a tool, then verify.",
+      "formats": {
+        "explorer": "deliverables/lessons/20-synthesis/explorer.html",
+        "still": "deliverables/lessons/20-synthesis/still.html",
+        "qa": "deliverables/lessons/20-synthesis/qa.html",
+        "cards": "deliverables/lessons/20-synthesis/cards.html",
+        "static": "deliverables/lessons/20-synthesis/static.html",
+        "video": "deliverables/lessons/20-synthesis/lesson.mp4",
+        "interactiveVideo": "deliverables/lessons/20-synthesis/interactive-video.html"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2681 @@
+{
+  "method": "Reviewed authored model code executed locally in Node vm. Tolerance 1e-9. No network or personal learner data.",
+  "lessons": [
+    {
+      "id": "01-vectors",
+      "title": "Vectors and linear combinations",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 90,
+      "checks": [
+        {
+          "name": "known sum (1,3)",
+          "pass": true
+        },
+        {
+          "name": "fresh target (4,-3)",
+          "pass": true
+        },
+        {
+          "name": "zero combination",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "A vector records a displacement",
+          "readouts": [
+            [
+              "u",
+              "(2, 1)"
+            ],
+            [
+              "v",
+              "(-1, 2)"
+            ],
+            [
+              "a u + b v",
+              "(2, 1)"
+            ],
+            [
+              "coefficients",
+              "a=1, b=0"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "A scalar changes one direction",
+          "readouts": [
+            [
+              "u",
+              "(2, 1)"
+            ],
+            [
+              "v",
+              "(-1, 2)"
+            ],
+            [
+              "a u + b v",
+              "(-2, -1)"
+            ],
+            [
+              "coefficients",
+              "a=-1, b=0"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Add by placing arrows head to tail",
+          "readouts": [
+            [
+              "u",
+              "(2, 1)"
+            ],
+            [
+              "v",
+              "(-1, 2)"
+            ],
+            [
+              "a u + b v",
+              "(1, 3)"
+            ],
+            [
+              "coefficients",
+              "a=1, b=1"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Reachability is called span",
+          "readouts": [
+            [
+              "u",
+              "(2, 1)"
+            ],
+            [
+              "v",
+              "(-1, 2)"
+            ],
+            [
+              "a u + b v",
+              "(5, 0)"
+            ],
+            [
+              "coefficients",
+              "a=2, b=-1"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "u",
+              "(2, 1)"
+            ],
+            [
+              "v",
+              "(-1, 2)"
+            ],
+            [
+              "a u + b v",
+              "(4, -3)"
+            ],
+            [
+              "coefficients",
+              "a=1, b=-2"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "02-vector-spaces",
+      "title": "Vector spaces",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 91,
+      "checks": [
+        {
+          "name": "unshifted sum belongs",
+          "pass": true
+        },
+        {
+          "name": "shifted sum fails membership",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Specify the mathematical objects",
+          "readouts": [
+            [
+              "set",
+              "y = x + 0"
+            ],
+            [
+              "zero belongs?",
+              "yes"
+            ],
+            [
+              "u + v",
+              "(2, 2)"
+            ],
+            [
+              "closed under sum?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Why zero is unavoidable",
+          "readouts": [
+            [
+              "set",
+              "y = x + 1"
+            ],
+            [
+              "zero belongs?",
+              "no"
+            ],
+            [
+              "u + v",
+              "(2, 4)"
+            ],
+            [
+              "closed under sum?",
+              "no"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Closure must hold for every choice",
+          "readouts": [
+            [
+              "set",
+              "y = x + 0"
+            ],
+            [
+              "zero belongs?",
+              "yes"
+            ],
+            [
+              "u + v",
+              "(2, 2)"
+            ],
+            [
+              "closed under sum?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "The rest of the axioms still matter",
+          "readouts": [
+            [
+              "set",
+              "y = x + 0"
+            ],
+            [
+              "zero belongs?",
+              "yes"
+            ],
+            [
+              "u + v",
+              "(0, 0)"
+            ],
+            [
+              "closed under sum?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "set",
+              "y = x + 0"
+            ],
+            [
+              "zero belongs?",
+              "yes"
+            ],
+            [
+              "u + v",
+              "(1.5, 1.5)"
+            ],
+            [
+              "closed under sum?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "03-subspaces",
+      "title": "Subspaces and closure",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 92,
+      "checks": [
+        {
+          "name": "line closes",
+          "pass": true
+        },
+        {
+          "name": "shift fails",
+          "pass": true
+        },
+        {
+          "name": "curve fails despite zero",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "A subspace keeps the ambient rules",
+          "readouts": [
+            [
+              "candidate",
+              "y = x"
+            ],
+            [
+              "zero belongs?",
+              "yes"
+            ],
+            [
+              "selected sum in set?",
+              "yes"
+            ],
+            [
+              "subspace?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Prove a line through zero passes",
+          "readouts": [
+            [
+              "candidate",
+              "y = x"
+            ],
+            [
+              "zero belongs?",
+              "yes"
+            ],
+            [
+              "selected sum in set?",
+              "yes"
+            ],
+            [
+              "subspace?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Reject a translated line",
+          "readouts": [
+            [
+              "candidate",
+              "y = x + 1"
+            ],
+            [
+              "zero belongs?",
+              "no"
+            ],
+            [
+              "selected sum in set?",
+              "no"
+            ],
+            [
+              "subspace?",
+              "no"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Zero alone does not suffice",
+          "readouts": [
+            [
+              "candidate",
+              "y = x²"
+            ],
+            [
+              "zero belongs?",
+              "yes"
+            ],
+            [
+              "selected sum in set?",
+              "no"
+            ],
+            [
+              "subspace?",
+              "no"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "candidate",
+              "y = x"
+            ],
+            [
+              "zero belongs?",
+              "yes"
+            ],
+            [
+              "selected sum in set?",
+              "yes"
+            ],
+            [
+              "subspace?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "04-dependence",
+      "title": "Dependence and independence",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 89,
+      "checks": [
+        {
+          "name": "dependent determinant zero",
+          "pass": true
+        },
+        {
+          "name": "nonzero relation 2u-v",
+          "pass": true
+        },
+        {
+          "name": "independent case determinant one",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Detect a redundant direction",
+          "readouts": [
+            [
+              "u",
+              "(1, 1)"
+            ],
+            [
+              "v",
+              "(2, 2)"
+            ],
+            [
+              "det [u v]",
+              "0"
+            ],
+            [
+              "independent?",
+              "no"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Use the zero-relation definition",
+          "readouts": [
+            [
+              "u",
+              "(1, 1)"
+            ],
+            [
+              "v",
+              "(2, 2)"
+            ],
+            [
+              "det [u v]",
+              "0"
+            ],
+            [
+              "independent?",
+              "no"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Perturb into independence",
+          "readouts": [
+            [
+              "u",
+              "(1, 1)"
+            ],
+            [
+              "v",
+              "(2, 3)"
+            ],
+            [
+              "det [u v]",
+              "1"
+            ],
+            [
+              "independent?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Count against the ambient dimension",
+          "readouts": [
+            [
+              "u",
+              "(1, 1)"
+            ],
+            [
+              "v",
+              "(2, 2)"
+            ],
+            [
+              "det [u v]",
+              "0"
+            ],
+            [
+              "independent?",
+              "no"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "u",
+              "(1, 1)"
+            ],
+            [
+              "v",
+              "(2, 3)"
+            ],
+            [
+              "det [u v]",
+              "1"
+            ],
+            [
+              "independent?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "05-basis-dimension",
+      "title": "Basis, dimension and coordinates",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 87,
+      "checks": [
+        {
+          "name": "coordinates reconstruct target",
+          "pass": true
+        },
+        {
+          "name": "known basis address",
+          "pass": true
+        },
+        {
+          "name": "fresh coordinates",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Choose independent measuring directions",
+          "readouts": [
+            [
+              "basis b₁, b₂",
+              "(1,1), (1,−1)"
+            ],
+            [
+              "target x",
+              "(2, 0)"
+            ],
+            [
+              "coordinates in B",
+              "(1, 1)"
+            ],
+            [
+              "dimension",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Solve for the new coordinates",
+          "readouts": [
+            [
+              "basis b₁, b₂",
+              "(1,1), (1,−1)"
+            ],
+            [
+              "target x",
+              "(2, 0)"
+            ],
+            [
+              "coordinates in B",
+              "(1, 1)"
+            ],
+            [
+              "dimension",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Why the representation is unique",
+          "readouts": [
+            [
+              "basis b₁, b₂",
+              "(1,1), (1,−1)"
+            ],
+            [
+              "target x",
+              "(1, 2)"
+            ],
+            [
+              "coordinates in B",
+              "(1.5, -0.5)"
+            ],
+            [
+              "dimension",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Dimension counts a basis",
+          "readouts": [
+            [
+              "basis b₁, b₂",
+              "(1,1), (1,−1)"
+            ],
+            [
+              "target x",
+              "(-1, 1)"
+            ],
+            [
+              "coordinates in B",
+              "(0, -1)"
+            ],
+            [
+              "dimension",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "basis b₁, b₂",
+              "(1,1), (1,−1)"
+            ],
+            [
+              "target x",
+              "(2, 1)"
+            ],
+            [
+              "coordinates in B",
+              "(1.5, 0.5)"
+            ],
+            [
+              "dimension",
+              "2"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "06-matrices-maps",
+      "title": "Matrices as linear maps",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 85,
+      "checks": [
+        {
+          "name": "known output",
+          "pass": true
+        },
+        {
+          "name": "collapse removes vertical coordinate",
+          "pass": true
+        },
+        {
+          "name": "linearity independently",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "A matrix combines columns",
+          "readouts": [
+            [
+              "matrix A",
+              "[ 2  1 ] / [ 0  1 ]"
+            ],
+            [
+              "input x",
+              "(1, 1)"
+            ],
+            [
+              "output A x",
+              "(3, 1)"
+            ],
+            [
+              "shape",
+              "2 × 2: R² → R²"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Columns are basis images",
+          "readouts": [
+            [
+              "matrix A",
+              "[ 2  1 ] / [ 0  1 ]"
+            ],
+            [
+              "input x",
+              "(0, 1)"
+            ],
+            [
+              "output A x",
+              "(1, 1)"
+            ],
+            [
+              "shape",
+              "2 × 2: R² → R²"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Linearity constrains the behavior",
+          "readouts": [
+            [
+              "matrix A",
+              "[ 2  1 ] / [ 0  1 ]"
+            ],
+            [
+              "input x",
+              "(-1, 1)"
+            ],
+            [
+              "output A x",
+              "(-1, 1)"
+            ],
+            [
+              "shape",
+              "2 × 2: R² → R²"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "A linear map may lose information",
+          "readouts": [
+            [
+              "matrix A",
+              "[ 1  0 ] / [ 0  0 ]"
+            ],
+            [
+              "input x",
+              "(1, 1)"
+            ],
+            [
+              "output A x",
+              "(1, 0)"
+            ],
+            [
+              "shape",
+              "2 × 2: R² → R²"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "matrix A",
+              "[ 2  1 ] / [ 0  1 ]"
+            ],
+            [
+              "input x",
+              "(1, 1)"
+            ],
+            [
+              "output A x",
+              "(3, 1)"
+            ],
+            [
+              "shape",
+              "2 × 2: R² → R²"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "07-special-block-matrices",
+      "title": "Special and partitioned matrices",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 88,
+      "checks": [
+        {
+          "name": "AB known entry",
+          "pass": true
+        },
+        {
+          "name": "AB not BA",
+          "pass": true
+        },
+        {
+          "name": "Q transpose Q identity",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Recognize structural promises",
+          "readouts": [
+            [
+              "AB first entry",
+              "7"
+            ],
+            [
+              "BA first entry",
+              "1"
+            ],
+            [
+              "same product?",
+              "no"
+            ],
+            [
+              "block rule",
+              "sum compatible block products"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Product order carries meaning",
+          "readouts": [
+            [
+              "AB first entry",
+              "7"
+            ],
+            [
+              "BA first entry",
+              "1"
+            ],
+            [
+              "same product?",
+              "no"
+            ],
+            [
+              "block rule",
+              "sum compatible block products"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Multiply compatible blocks",
+          "readouts": [
+            [
+              "AB first entry",
+              "7"
+            ],
+            [
+              "BA first entry",
+              "1"
+            ],
+            [
+              "same product?",
+              "no"
+            ],
+            [
+              "block rule",
+              "sum compatible block products"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Orthogonal matrices preserve geometry",
+          "readouts": [
+            [
+              "angle",
+              "45 degrees"
+            ],
+            [
+              "det Q",
+              "1"
+            ],
+            [
+              "QᵀQ = I?",
+              "yes"
+            ],
+            [
+              "inverse",
+              "Qᵀ"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "AB first entry",
+              "7"
+            ],
+            [
+              "BA first entry",
+              "1"
+            ],
+            [
+              "same product?",
+              "no"
+            ],
+            [
+              "block rule",
+              "sum compatible block products"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "08-systems",
+      "title": "Systems and solution geometry",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 89,
+      "checks": [
+        {
+          "name": "unique solution satisfies equations",
+          "pass": true
+        },
+        {
+          "name": "infinite family rank test",
+          "pass": true
+        },
+        {
+          "name": "inconsistency rank test",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "A system is a target request",
+          "readouts": [
+            [
+              "rank A",
+              "2"
+            ],
+            [
+              "rank augmented",
+              "2"
+            ],
+            [
+              "solution type",
+              "unique"
+            ],
+            [
+              "x",
+              "(2, 0)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "A unique solution uses all input directions",
+          "readouts": [
+            [
+              "rank A",
+              "2"
+            ],
+            [
+              "rank augmented",
+              "2"
+            ],
+            [
+              "solution type",
+              "unique"
+            ],
+            [
+              "x",
+              "(1, 1)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Dependent equations may agree",
+          "readouts": [
+            [
+              "rank A",
+              "1"
+            ],
+            [
+              "rank augmented",
+              "1"
+            ],
+            [
+              "solution type",
+              "infinitely many"
+            ],
+            [
+              "x",
+              "see consistency"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Dependent left sides may contradict",
+          "readouts": [
+            [
+              "rank A",
+              "1"
+            ],
+            [
+              "rank augmented",
+              "2"
+            ],
+            [
+              "solution type",
+              "none"
+            ],
+            [
+              "x",
+              "see consistency"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "rank A",
+              "1"
+            ],
+            [
+              "rank augmented",
+              "1"
+            ],
+            [
+              "solution type",
+              "infinitely many"
+            ],
+            [
+              "x",
+              "see consistency"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "09-gaussian-elimination",
+      "title": "Gaussian elimination",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 90,
+      "checks": [
+        {
+          "name": "elimination arithmetic",
+          "pass": true
+        },
+        {
+          "name": "reduced solution",
+          "pass": true
+        },
+        {
+          "name": "independent original substitution",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Keep the right side attached",
+          "readouts": [
+            [
+              "pivot columns",
+              "inspect 1 and 2"
+            ],
+            [
+              "solution",
+              "x=1, y=2"
+            ],
+            [
+              "row operation",
+              "reversible"
+            ],
+            [
+              "solution set",
+              "unchanged"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Eliminate beneath the first pivot",
+          "readouts": [
+            [
+              "pivot columns",
+              "1 and 2"
+            ],
+            [
+              "solution",
+              "x=1, y=2"
+            ],
+            [
+              "row operation",
+              "reversible"
+            ],
+            [
+              "solution set",
+              "unchanged"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Back-substitute or reduce further",
+          "readouts": [
+            [
+              "pivot columns",
+              "1 and 2"
+            ],
+            [
+              "solution",
+              "x=1, y=2"
+            ],
+            [
+              "row operation",
+              "reversible"
+            ],
+            [
+              "solution set",
+              "unchanged"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Read exceptional rows correctly",
+          "readouts": [
+            [
+              "pivot columns",
+              "1 and 2"
+            ],
+            [
+              "solution",
+              "x=1, y=2"
+            ],
+            [
+              "row operation",
+              "reversible"
+            ],
+            [
+              "solution set",
+              "unchanged"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "pivot columns",
+              "1 and 2"
+            ],
+            [
+              "solution",
+              "x=1, y=2"
+            ],
+            [
+              "row operation",
+              "reversible"
+            ],
+            [
+              "solution set",
+              "unchanged"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "10-rank-nullity",
+      "title": "Rank and nullity",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 88,
+      "checks": [
+        {
+          "name": "rank-nullity both cases",
+          "pass": true
+        },
+        {
+          "name": "two null vectors at t0",
+          "pass": true
+        },
+        {
+          "name": "remaining kernel t1",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Rank counts reachable directions",
+          "readouts": [
+            [
+              "rank",
+              "1"
+            ],
+            [
+              "nullity",
+              "2"
+            ],
+            [
+              "rank + nullity",
+              "3"
+            ],
+            [
+              "free variables",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Nullity counts invisible inputs",
+          "readouts": [
+            [
+              "rank",
+              "1"
+            ],
+            [
+              "nullity",
+              "2"
+            ],
+            [
+              "rank + nullity",
+              "3"
+            ],
+            [
+              "free variables",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Use rank-nullity with column count",
+          "readouts": [
+            [
+              "rank",
+              "1"
+            ],
+            [
+              "nullity",
+              "2"
+            ],
+            [
+              "rank + nullity",
+              "3"
+            ],
+            [
+              "free variables",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "One new direction removes one freedom",
+          "readouts": [
+            [
+              "rank",
+              "2"
+            ],
+            [
+              "nullity",
+              "1"
+            ],
+            [
+              "rank + nullity",
+              "3"
+            ],
+            [
+              "free variables",
+              "1"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "rank",
+              "2"
+            ],
+            [
+              "nullity",
+              "1"
+            ],
+            [
+              "rank + nullity",
+              "3"
+            ],
+            [
+              "free variables",
+              "1"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "11-determinants",
+      "title": "Determinants and orientation",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 96,
+      "checks": [
+        {
+          "name": "signed cases",
+          "pass": true
+        },
+        {
+          "name": "collapse",
+          "pass": true
+        },
+        {
+          "name": "independent determinant product example",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Follow the unit square",
+          "readouts": [
+            [
+              "det A",
+              "1"
+            ],
+            [
+              "area scale",
+              "1"
+            ],
+            [
+              "orientation",
+              "preserved"
+            ],
+            [
+              "invertible?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Collapse means singularity",
+          "readouts": [
+            [
+              "det A",
+              "0"
+            ],
+            [
+              "area scale",
+              "0"
+            ],
+            [
+              "orientation",
+              "collapsed"
+            ],
+            [
+              "invertible?",
+              "no"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Sign tracks orientation",
+          "readouts": [
+            [
+              "det A",
+              "-1"
+            ],
+            [
+              "area scale",
+              "1"
+            ],
+            [
+              "orientation",
+              "reversed"
+            ],
+            [
+              "invertible?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Products multiply volume scales",
+          "readouts": [
+            [
+              "det A",
+              "3"
+            ],
+            [
+              "area scale",
+              "3"
+            ],
+            [
+              "orientation",
+              "preserved"
+            ],
+            [
+              "invertible?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "det A",
+              "-1"
+            ],
+            [
+              "area scale",
+              "1"
+            ],
+            [
+              "orientation",
+              "reversed"
+            ],
+            [
+              "invertible?",
+              "yes"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "12-eigenvalues",
+      "title": "Eigenvalues through singular shifts",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 88,
+      "checks": [
+        {
+          "name": "trace/product identities",
+          "pass": true
+        },
+        {
+          "name": "known eigenvector",
+          "pass": true
+        },
+        {
+          "name": "repeated shift rank one",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Seek directions that only scale",
+          "readouts": [
+            [
+              "eigenvalues",
+              "(2, 3)"
+            ],
+            [
+              "trace A",
+              "5"
+            ],
+            [
+              "det A",
+              "6"
+            ],
+            [
+              "characteristic",
+              "(2−λ)(t−λ)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Build the characteristic equation",
+          "readouts": [
+            [
+              "eigenvalues",
+              "(2, 3)"
+            ],
+            [
+              "trace A",
+              "5"
+            ],
+            [
+              "det A",
+              "6"
+            ],
+            [
+              "characteristic",
+              "(2−λ)(t−λ)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Trace and determinant are checks",
+          "readouts": [
+            [
+              "eigenvalues",
+              "(2, 0)"
+            ],
+            [
+              "trace A",
+              "2"
+            ],
+            [
+              "det A",
+              "0"
+            ],
+            [
+              "characteristic",
+              "(2−λ)(t−λ)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Repeated roots require more work",
+          "readouts": [
+            [
+              "eigenvalues",
+              "(2, 2)"
+            ],
+            [
+              "trace A",
+              "4"
+            ],
+            [
+              "det A",
+              "4"
+            ],
+            [
+              "characteristic",
+              "(2−λ)(t−λ)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "eigenvalues",
+              "(2, 3)"
+            ],
+            [
+              "trace A",
+              "5"
+            ],
+            [
+              "det A",
+              "6"
+            ],
+            [
+              "characteristic",
+              "(2−λ)(t−λ)"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "13-eigenvectors-diagonalization",
+      "title": "Eigenvectors and diagonalization",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 88,
+      "checks": [
+        {
+          "name": "scalar case collinear",
+          "pass": true
+        },
+        {
+          "name": "Jordan lacks second eigenvector",
+          "pass": true
+        },
+        {
+          "name": "rotation perpendicular",
+          "pass": true
+        },
+        {
+          "name": "fresh AS=SΛ",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "An eigenspace is a kernel",
+          "readouts": [
+            [
+              "case",
+              "2I"
+            ],
+            [
+              "real eigenspace dim",
+              "2"
+            ],
+            [
+              "diagonalizable / R?",
+              "yes"
+            ],
+            [
+              "A v",
+              "(2, 2)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Build a basis of eigenvectors",
+          "readouts": [
+            [
+              "case",
+              "2I"
+            ],
+            [
+              "real eigenspace dim",
+              "2"
+            ],
+            [
+              "diagonalizable / R?",
+              "yes"
+            ],
+            [
+              "A v",
+              "(-2, 2)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Repeated roots can be defective",
+          "readouts": [
+            [
+              "case",
+              "Jordan block"
+            ],
+            [
+              "real eigenspace dim",
+              "1"
+            ],
+            [
+              "diagonalizable / R?",
+              "no"
+            ],
+            [
+              "A v",
+              "(3, 2)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "The field changes the answer",
+          "readouts": [
+            [
+              "case",
+              "90° rotation"
+            ],
+            [
+              "real eigenspace dim",
+              "0"
+            ],
+            [
+              "diagonalizable / R?",
+              "no"
+            ],
+            [
+              "A v",
+              "(-1, 0)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "case",
+              "2I"
+            ],
+            [
+              "real eigenspace dim",
+              "2"
+            ],
+            [
+              "diagonalizable / R?",
+              "yes"
+            ],
+            [
+              "A v",
+              "(2, 2)"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "14-orthogonality",
+      "title": "Orthogonality and orthonormal bases",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 87,
+      "checks": [
+        {
+          "name": "orthonormal for multiple angles",
+          "pass": true
+        },
+        {
+          "name": "inverse transpose",
+          "pass": true
+        },
+        {
+          "name": "det rotation one",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "The dot product measures alignment",
+          "readouts": [
+            [
+              "q₁ · q₂",
+              "0"
+            ],
+            [
+              "norm q₁",
+              "1"
+            ],
+            [
+              "QᵀQ = I?",
+              "yes"
+            ],
+            [
+              "det Q",
+              "1"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Normalize without changing direction",
+          "readouts": [
+            [
+              "q₁ · q₂",
+              "0"
+            ],
+            [
+              "norm q₁",
+              "1"
+            ],
+            [
+              "QᵀQ = I?",
+              "yes"
+            ],
+            [
+              "det Q",
+              "1"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "A square orthogonal matrix preserves geometry",
+          "readouts": [
+            [
+              "q₁ · q₂",
+              "0"
+            ],
+            [
+              "norm q₁",
+              "1"
+            ],
+            [
+              "QᵀQ = I?",
+              "yes"
+            ],
+            [
+              "det Q",
+              "1"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Rectangular orthonormal columns differ",
+          "readouts": [
+            [
+              "q₁ · q₂",
+              "0"
+            ],
+            [
+              "norm q₁",
+              "1"
+            ],
+            [
+              "QᵀQ = I?",
+              "yes"
+            ],
+            [
+              "det Q",
+              "1"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "q₁ · q₂",
+              "0"
+            ],
+            [
+              "norm q₁",
+              "1"
+            ],
+            [
+              "QᵀQ = I?",
+              "yes"
+            ],
+            [
+              "det Q",
+              "1"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "15-projections",
+      "title": "Projections and least squares",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 97,
+      "checks": [
+        {
+          "name": "known projection",
+          "pass": true
+        },
+        {
+          "name": "residual perpendicular and reconstruction",
+          "pass": true
+        },
+        {
+          "name": "perpendicular target projects zero",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Drop the perpendicular",
+          "readouts": [
+            [
+              "coefficient",
+              "1"
+            ],
+            [
+              "projection",
+              "(1, 1)"
+            ],
+            [
+              "residual",
+              "(1, -1)"
+            ],
+            [
+              "u · residual",
+              "0"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Derive the line formula",
+          "readouts": [
+            [
+              "coefficient",
+              "1"
+            ],
+            [
+              "projection",
+              "(1, 1)"
+            ],
+            [
+              "residual",
+              "(1, -1)"
+            ],
+            [
+              "u · residual",
+              "0"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Generalize to a column space",
+          "readouts": [
+            [
+              "coefficient",
+              "1.5"
+            ],
+            [
+              "projection",
+              "(1.5, 1.5)"
+            ],
+            [
+              "residual",
+              "(-0.5, 0.5)"
+            ],
+            [
+              "u · residual",
+              "0"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Separate exact solutions from best fits",
+          "readouts": [
+            [
+              "coefficient",
+              "0"
+            ],
+            [
+              "projection",
+              "(0, 0)"
+            ],
+            [
+              "residual",
+              "(1, -1)"
+            ],
+            [
+              "u · residual",
+              "0"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "coefficient",
+              "1"
+            ],
+            [
+              "projection",
+              "(1, 1)"
+            ],
+            [
+              "residual",
+              "(1, -1)"
+            ],
+            [
+              "u · residual",
+              "0"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "16-projection-idempotent",
+      "title": "Projection and idempotent matrices",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 93,
+      "checks": [
+        {
+          "name": "idempotence across k",
+          "pass": true
+        },
+        {
+          "name": "oblique not symmetric",
+          "pass": true
+        },
+        {
+          "name": "second application fixed",
+          "pass": true
+        },
+        {
+          "name": "fresh tilted projector",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Projection means doing it twice changes nothing",
+          "readouts": [
+            [
+              "P",
+              "[ 1  0 ] / [ 0  0 ]"
+            ],
+            [
+              "P² = P?",
+              "yes"
+            ],
+            [
+              "Pᵀ = P?",
+              "yes"
+            ],
+            [
+              "P(Pb)",
+              "(1, 0)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Orthogonal projections add symmetry",
+          "readouts": [
+            [
+              "P",
+              "[ 1  0 ] / [ 0  0 ]"
+            ],
+            [
+              "P² = P?",
+              "yes"
+            ],
+            [
+              "Pᵀ = P?",
+              "yes"
+            ],
+            [
+              "P(Pb)",
+              "(1, 0)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "An idempotent matrix may be oblique",
+          "readouts": [
+            [
+              "P",
+              "[ 1  1 ] / [ 0  0 ]"
+            ],
+            [
+              "P² = P?",
+              "yes"
+            ],
+            [
+              "Pᵀ = P?",
+              "no"
+            ],
+            [
+              "P(Pb)",
+              "(3, 0)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Eigenvalues are zero or one",
+          "readouts": [
+            [
+              "P",
+              "[ 1  -1 ] / [ 0  0 ]"
+            ],
+            [
+              "P² = P?",
+              "yes"
+            ],
+            [
+              "Pᵀ = P?",
+              "no"
+            ],
+            [
+              "P(Pb)",
+              "(-1, 0)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "P",
+              "[ 1  0 ] / [ 0  0 ]"
+            ],
+            [
+              "P² = P?",
+              "yes"
+            ],
+            [
+              "Pᵀ = P?",
+              "yes"
+            ],
+            [
+              "P(Pb)",
+              "(-1, 0)"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "17-quadratic-forms",
+      "title": "Quadratic forms and definiteness",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 93,
+      "checks": [
+        {
+          "name": "positive case exact value",
+          "pass": true
+        },
+        {
+          "name": "semidefinite zero direction",
+          "pass": true
+        },
+        {
+          "name": "indefinite opposite signs",
+          "pass": true
+        },
+        {
+          "name": "nonsymmetric same quadratic value",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "A quadratic form returns a scalar",
+          "readouts": [
+            [
+              "q(x,y) = x² + a y²",
+              "2"
+            ],
+            [
+              "eigenvalues",
+              "(1, 1)"
+            ],
+            [
+              "classification",
+              "positive definite"
+            ],
+            [
+              "point (x,y)",
+              "(1, 1)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Only the symmetric part contributes",
+          "readouts": [
+            [
+              "q(x,y) = x² + a y²",
+              "1"
+            ],
+            [
+              "eigenvalues",
+              "(1, 1)"
+            ],
+            [
+              "classification",
+              "positive definite"
+            ],
+            [
+              "point (x,y)",
+              "(1, 0)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Distinguish definite and semidefinite",
+          "readouts": [
+            [
+              "q(x,y) = x² + a y²",
+              "0"
+            ],
+            [
+              "eigenvalues",
+              "(1, 0)"
+            ],
+            [
+              "classification",
+              "positive semidefinite"
+            ],
+            [
+              "point (x,y)",
+              "(0, 1)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Opposite signs create a saddle",
+          "readouts": [
+            [
+              "q(x,y) = x² + a y²",
+              "0"
+            ],
+            [
+              "eigenvalues",
+              "(1, -1)"
+            ],
+            [
+              "classification",
+              "indefinite"
+            ],
+            [
+              "point (x,y)",
+              "(1, 1)"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "q(x,y) = x² + a y²",
+              "1.5"
+            ],
+            [
+              "eigenvalues",
+              "(1, 0.5)"
+            ],
+            [
+              "classification",
+              "positive definite"
+            ],
+            [
+              "point (x,y)",
+              "(1, -1)"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "18-lu-decomposition",
+      "title": "LU decomposition and pivoting",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 96,
+      "checks": [
+        {
+          "name": "PA equals LU both cases",
+          "pass": true
+        },
+        {
+          "name": "swapped matrix invertible despite zero pivot",
+          "pass": true
+        },
+        {
+          "name": "known solve original",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Elimination has a factorization behind it",
+          "readouts": [
+            [
+              "swap needed?",
+              "no"
+            ],
+            [
+              "P A = L U?",
+              "yes"
+            ],
+            [
+              "first pivot",
+              "2"
+            ],
+            [
+              "det A",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Solve two triangular systems",
+          "readouts": [
+            [
+              "swap needed?",
+              "no"
+            ],
+            [
+              "P A = L U?",
+              "yes"
+            ],
+            [
+              "first pivot",
+              "2"
+            ],
+            [
+              "det A",
+              "2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "A zero pivot can require a swap",
+          "readouts": [
+            [
+              "swap needed?",
+              "yes, rows 1 and 2"
+            ],
+            [
+              "P A = L U?",
+              "yes"
+            ],
+            [
+              "first pivot",
+              "2"
+            ],
+            [
+              "det A",
+              "-2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "State the limits of LU claims",
+          "readouts": [
+            [
+              "swap needed?",
+              "yes, rows 1 and 2"
+            ],
+            [
+              "P A = L U?",
+              "yes"
+            ],
+            [
+              "first pivot",
+              "2"
+            ],
+            [
+              "det A",
+              "-2"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "swap needed?",
+              "no"
+            ],
+            [
+              "P A = L U?",
+              "yes"
+            ],
+            [
+              "first pivot",
+              "2"
+            ],
+            [
+              "det A",
+              "2"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "19-svd",
+      "title": "Singular value decomposition",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 97,
+      "checks": [
+        {
+          "name": "SVD reconstruction definition",
+          "pass": true
+        },
+        {
+          "name": "AtA eigenvalues trace determinant",
+          "pass": true
+        },
+        {
+          "name": "rank-one determinant zero",
+          "pass": true
+        },
+        {
+          "name": "orthogonal factors",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Separate direction changes from stretches",
+          "readouts": [
+            [
+              "singular values",
+              "(3, 1)"
+            ],
+            [
+              "rank",
+              "2"
+            ],
+            [
+              "rank-1 error (F)",
+              "1"
+            ],
+            [
+              "A = U Σ Vᵀ",
+              "rotate, scale, rotate"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Connect to AᵀA",
+          "readouts": [
+            [
+              "singular values",
+              "(3, 2)"
+            ],
+            [
+              "rank",
+              "2"
+            ],
+            [
+              "rank-1 error (F)",
+              "2"
+            ],
+            [
+              "A = U Σ Vᵀ",
+              "rotate, scale, rotate"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Rank is the count of positive stretches",
+          "readouts": [
+            [
+              "singular values",
+              "(3, 0)"
+            ],
+            [
+              "rank",
+              "1"
+            ],
+            [
+              "rank-1 error (F)",
+              "0"
+            ],
+            [
+              "A = U Σ Vᵀ",
+              "rotate, scale, rotate"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Approximation discards smaller stretches",
+          "readouts": [
+            [
+              "singular values",
+              "(3, 1.5)"
+            ],
+            [
+              "rank",
+              "2"
+            ],
+            [
+              "rank-1 error (F)",
+              "1.5"
+            ],
+            [
+              "A = U Σ Vᵀ",
+              "rotate, scale, rotate"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original GATE-style practice",
+          "readouts": [
+            [
+              "singular values",
+              "(3, 0)"
+            ],
+            [
+              "rank",
+              "1"
+            ],
+            [
+              "rank-1 error (F)",
+              "0"
+            ],
+            [
+              "A = U Σ Vᵀ",
+              "rotate, scale, rotate"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    },
+    {
+      "id": "20-synthesis",
+      "title": "Synthesis and original exam practice",
+      "stepCount": 5,
+      "filmCount": 5,
+      "spokenWords": 91,
+      "checks": [
+        {
+          "name": "three solution types computed",
+          "pass": true
+        },
+        {
+          "name": "unique solution direct",
+          "pass": true
+        },
+        {
+          "name": "rank one not projector",
+          "pass": true
+        },
+        {
+          "name": "oblique projector independent example",
+          "pass": true
+        }
+      ],
+      "stepReadouts": [
+        {
+          "title": "Start with shape and the actual question",
+          "readouts": [
+            [
+              "determinant",
+              "0"
+            ],
+            [
+              "rank A",
+              "1"
+            ],
+            [
+              "nullity",
+              "1"
+            ],
+            [
+              "solution set",
+              "affine line"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original worked problem: classify a system",
+          "readouts": [
+            [
+              "determinant",
+              "0"
+            ],
+            [
+              "rank A",
+              "1"
+            ],
+            [
+              "nullity",
+              "1"
+            ],
+            [
+              "solution set",
+              "empty"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original worked problem: distinguish projections",
+          "readouts": [
+            [
+              "determinant",
+              "0"
+            ],
+            [
+              "rank A",
+              "1"
+            ],
+            [
+              "nullity",
+              "1"
+            ],
+            [
+              "solution set",
+              "affine line"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Original worked problem: connect spectra and forms",
+          "readouts": [
+            [
+              "determinant",
+              "1"
+            ],
+            [
+              "rank A",
+              "2"
+            ],
+            [
+              "nullity",
+              "0"
+            ],
+            [
+              "solution set",
+              "one point"
+            ]
+          ],
+          "finite": true
+        },
+        {
+          "title": "Optional mixed practice and where next",
+          "readouts": [
+            [
+              "determinant",
+              "1"
+            ],
+            [
+              "rank A",
+              "2"
+            ],
+            [
+              "nullity",
+              "0"
+            ],
+            [
+              "solution set",
+              "one point"
+            ]
+          ],
+          "finite": true
+        }
+      ]
+    }
+  ]
+}

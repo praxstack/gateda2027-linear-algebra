@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Official GATE 2027 DA syllabus, Section 2",
+    "url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf",
+    "sha256": "2e9fed7ac0f70331c8777852ed8a1d880d2206b1dac8f741a5c925ea24bc8b0e",
+    "role": "exam scope"
+  },
+  {
+    "title": "MIT OCW 18.06 Linear Algebra, Gilbert Strang",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "role": "independent mathematical reference; course explanations and questions will be original"
+  }
+]
