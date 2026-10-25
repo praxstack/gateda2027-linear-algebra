@@ -57,7 +57,10 @@ try{for(const receipt of (pilot?receipts.slice(0,1):receipts)){
   p.on('request',r=>{if(!r.isNavigationRequest()&&!/^(data:|blob:)/.test(r.url()))nojsResources.push(r.url())});await p.goto(pathToFileURL(filename).href);
   check('no-JS full reading',await p.locator('#complete-explanation .lesson-step').count()===5);
   check('no-JS video available',await p.locator('#html-video').count()===1);
-  check('no-JS figure images decoded',await p.locator('#complete-explanation img').evaluateAll(imgs=>imgs.length>=5&&imgs.every(i=>i.complete&&i.naturalWidth>0)));
+  check('no-JS inline figures retain SVG namespace, geometry and description',await p.locator('#complete-explanation .html-static-figure').evaluateAll(figures=>figures.length>=5&&figures.every(f=>{
+   const visible=[...f.querySelectorAll('svg')].filter(s=>getComputedStyle(s).display!=='none');
+   return visible.length===1&&visible.every(s=>s.namespaceURI==='http://www.w3.org/2000/svg'&&s.getAttribute('aria-label')&&s.viewBox.baseVal.width>0&&s.getBoundingClientRect().height>0&&s.querySelector('text')&&s.querySelector('path,line,rect,circle,polygon'));
+  })));
   check('no-JS no dependent resource requests',nojsResources.length===0,nojsResources);
   check('no-JS no horizontal overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await ctx.close();
   record.ok=true;

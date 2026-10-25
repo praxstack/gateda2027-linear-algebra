@@ -3,12 +3,85 @@
 import base64
 import hashlib
 import html
+import importlib.util
 import json
 import mimetypes
+import os
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+def reading_theme_embedder():
+    """Use installed Teacher by default; reviewed candidates can be explicit."""
+    skill = Path(os.environ.get('TEACHER_SKILL_DIR', Path.home()/'.agents/skills/teacher')).expanduser()
+    helper = skill/'scripts/embed_reading_themes.py'
+    if not helper.is_file():
+        raise RuntimeError(f'Teacher reading theme helper missing: {helper}. Install the reviewed Teacher or set TEACHER_SKILL_DIR.')
+    spec = importlib.util.spec_from_file_location('teacher_reading_themes', helper)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.embed_reading_themes
+
+def inline_svg(path, label, variant):
+    """Inline only this course's reviewed, passive authored SVG snapshots.
+
+    Validate as XML but retain the original markup: XML reserialization can
+    prefix the SVG namespace and change how an HTML parser creates its nodes.
+    Only the three cached paint declarations are removed. All presentation
+    attributes, geometry, fonts, dimensions, labels and embedded fonts remain.
+    """
+    source = path.read_text()
+    if re.search(r'<!DOCTYPE|<!ENTITY|<\?', source, re.I):
+        raise ValueError(f'Active or processing SVG content: {path}')
+    tree = ET.fromstring(source)
+    namespace = '{http://www.w3.org/2000/svg}'
+    allowed = {'svg','g','defs','style','title','desc','metadata','path','line','polyline','polygon','rect','circle','ellipse','text','tspan','clipPath','mask','linearGradient','radialGradient','stop','marker','use'}
+    for element in tree.iter():
+        tag = element.tag.removeprefix(namespace)
+        if not element.tag.startswith(namespace) or tag not in allowed:
+            raise ValueError(f'Unsupported SVG element {element.tag}: {path}')
+        for name, value in element.attrib.items():
+            local = name.rsplit('}',1)[-1].lower()
+            if local.startswith('on') or (local in {'href','src'} and not value.startswith('#')):
+                raise ValueError(f'Active/external SVG attribute {name}: {path}')
+        css = (element.text or '') if tag == 'style' else ''
+        css += element.attrib.get('style','')
+        if re.search(r'@import|expression\s*\(|javascript:', css, re.I):
+            raise ValueError(f'Active SVG CSS: {path}')
+        for url in re.findall(r'url\(\s*[\"\x27]?([^\)\"\x27]+)', css, re.I):
+            if not url.startswith(('#','data:font/')):
+                raise ValueError(f'External SVG CSS reference: {path}')
+    def remove_cached_paint(match):
+        value = re.sub(r'(^|(?<=;))\s*(?:color|fill|stroke)\s*:[^;]*;?', '', match.group(1), flags=re.I)
+        return f'style="{value}"'
+    source = re.sub(r'style="([^"]*)"', remove_cached_paint, source)
+    # aria-label transfers the original image's accessible description to each
+    # responsive SVG; display:none keeps the other variant out of the tree.
+    source = re.sub(r'<svg\b([^>]*)>', lambda m: '<svg'+m.group(1)+f' data-reading-figure="{variant}" aria-label="{html.escape(label,quote=True)}">', source, count=1)
+    return source
+
+def inline_pictures(text, folder):
+    def picture(match):
+        content = match.group(1)
+        narrow = re.search(r'<source\b[^>]*srcset="([^"]+\.svg)"[^>]*>', content)
+        wide = re.search(r'<img\b[^>]*src="([^"]+\.svg)"[^>]*>', content)
+        if not (narrow or wide):
+            return match.group(0)  # Authored raster card/still stays embedded.
+        if not wide:
+            raise ValueError(f'Unsupported authored picture in {folder}')
+        alt = re.search(r'\balt="([^"]*)"', wide.group(0))
+        if not alt:
+            raise ValueError(f'Missing figure description in {folder}')
+        paths = [(folder/value).resolve() for value in ([wide.group(1),narrow.group(1)] if narrow else [wide.group(1)])]
+        if any(not p.is_relative_to(folder.resolve()) for p in paths):
+            raise ValueError(f'Figure escapes reviewed bundle: {folder}')
+        label = html.unescape(alt.group(1))
+        if not narrow:
+            return '<div class="html-static-figure">'+inline_svg(paths[0],label,'single')+'</div>'
+        return '<div class="html-static-figure">'+inline_svg(paths[0],label,'wide')+inline_svg(paths[1],label,'narrow')+'</div>'
+    return re.sub(r'<picture>(.*?)</picture>', picture, text, flags=re.S)
 
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -22,7 +95,7 @@ def main_fragment(path):
     match = re.search(r'<main[^>]*>(.*?)</main>', source, re.S)
     if not match:
         raise ValueError(f'No main in {path}')
-    text = match.group(1)
+    text = inline_pictures(match.group(1), path.parent)
     def inline(match):
         attribute, value = match.groups()
         if value.startswith(('data:', '#', 'https:', 'http:', 'mailto:')):
@@ -46,6 +119,8 @@ STYLE = '''
 .embedded-lesson button{cursor:pointer}.embedded-lesson button:focus-visible,.embedded-lesson a:focus-visible{outline:3px solid #c8781a;outline-offset:4px}
 .embedded-lesson details{margin:20px 0;padding:16px 0;border-top:1px solid var(--rule,#aaa)}.embedded-lesson summary{cursor:pointer;font-weight:600}
 .embedded-lesson img,.embedded-lesson svg{max-width:100%;height:auto}.embedded-lesson figure{margin:24px 0}.embedded-lesson figcaption,.embedded-lesson .note{font-size:17px;opacity:.88}
+.html-static-figure>svg{display:block;width:100%;height:auto}.html-static-figure>svg[data-reading-figure="narrow"]{display:none}
+@media(max-width:600px){.html-static-figure>svg[data-reading-figure="wide"]{display:none}.html-static-figure>svg[data-reading-figure="narrow"]{display:block}}
 .embedded-lesson .readouts{display:flex;flex-wrap:wrap;gap:12px 24px;font:16px/1.6 monospace}.embedded-lesson .readouts span b{display:block}
 .embedded-lesson .lesson-step{padding:20px 0 35px;border-bottom:1px solid var(--rule,#aaa)}.embedded-lesson .sources{font-size:16px}
 .embedded-lesson table{max-width:100%;display:block;overflow:auto}.embedded-lesson pre{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -111,18 +186,25 @@ def markdown_reference(text):
         else:paragraph.append(line)
     return '\n'.join(result)
 
-def course_pages(receipts):
+def course_pages(receipts, embed_themes):
     cards=[]
     for n,r in enumerate(receipts,1):
         data=json.loads((ROOT/'deliverables/lessons'/r['lesson']/'lesson-data.json').read_text())
         cards.append(f'<li><span class="number">LESSON {n:02d}</span><a href="{r["file"]}">{html.escape(data["title"])}</a><p>{html.escape(data["subtitle"])}</p></li>')
     page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Algebra · GATE DA 2027</title><style>{PAGE_STYLE}</style></head><body><main><p class="eyebrow">GATE DA 2027 · Section 2</p><h1>Linear Algebra</h1><p>Twenty connected HTML lessons, from vectors to singular value decomposition. Each lesson contains its interactive visualization, HTML animation, complete explanation, optional practice, narrated video, captions and transcript.</p><a class="start" href="{receipts[0]['file']}">Start lesson 1: Vectors and linear combinations</a><p class="note">Open a lesson and keep everything together. Required media and code are embedded in that one HTML file; you can copy it elsewhere and use it offline. Progress saving is off unless you enable it.</p><p><a href="reference/linear-algebra.html">Study reference and symbols</a> · <a href="guide/index.html">Syllabus mapping and original practice</a> · <a href="deliverables/course/index.html">Optional prerequisite map</a></p><h2>The course</h2><ol class="lessons">{''.join(cards)}</ol><footer><p>Scope: <a href="https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf">official GATE 2027 DA syllabus</a>. Independent mathematical reference: <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT OCW 18.06</a>. All lesson wording, models and GATE-style practice are original. Completing a page does not establish mastery.</p><p>Ask your tutor to go deeper, show another example, change the visualization or explain a specific step. Teaching continues in your HTML lessons.</p></footer></main></body></html>'''
-    (ROOT/'index.html').write_text(page)
+    (ROOT/'index.html').write_text(embed_themes(page))
     reference=ROOT/'reference';reference.mkdir(exist_ok=True)
     body=markdown_reference((ROOT/'guide/STUDY-GUIDE.md').read_text())
-    (reference/'linear-algebra.html').write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Algebra study reference</title><style>{PAGE_STYLE}</style></head><body><main><a href="../index.html">Back to the course</a>{body}<p><a href="../guide/index.html">Original practice, solutions and exact syllabus coverage</a></p></main></body></html>')
+    (reference/'linear-algebra.html').write_text(embed_themes(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Algebra study reference</title><style>{PAGE_STYLE}</style></head><body><main><a href="../index.html">Back to the course</a>{body}<p><a href="../guide/index.html">Original practice, solutions and exact syllabus coverage</a></p></main></body></html>'))
+    guide = ROOT/'guide/index.html'
+    # This reviewed guide has its own layout; map only its authored paint.
+    source = guide.read_text()
+    for old,new in {'background:#faf8f1':'background:var(--paper,#faf8f1)','color:#172c35':'color:var(--ink,#172c35)','color:#164f85':'color:var(--accent,#164f85)','1px solid #b5bdc0':'1px solid var(--line,#b5bdc0)','background:#ecece4':'background:var(--card,#ecece4)'}.items():
+        source = source.replace(old,new)
+    guide.write_text(embed_themes(source))
 
 def main():
+    embed_themes = reading_theme_embedder()
     target = ROOT/'lessons'; target.mkdir(exist_ok=True)
     bundles = sorted(p for p in (ROOT/'deliverables/lessons').iterdir() if p.is_dir())
     names = [f'{i:04d}-{p.name.split("-",1)[1]}.html' for i,p in enumerate(bundles,1)]
@@ -154,10 +236,10 @@ def main():
         source = source.replace('</head>', '<style>'+STYLE+'</style></head>', 1)
         source = source.replace('<body>', '<body>'+navigation+'<div id="interactive-lesson"></div>', 1)
         source = source.replace('</body>', extra+'</body>', 1)
-        path = target/names[i];path.write_text(source)
+        path = target/names[i];path.write_text(embed_themes(source))
         receipts.append({'lesson': folder.name, 'file':str(path.relative_to(ROOT)), 'sha256':digest(path),'bytes':path.stat().st_size,'originalExplorerSha256':digest(folder/'explorer.html'),'embeddedVideoSha256':digest(folder/'lesson.mp4'),'embeddedCaptionsSha256':digest(folder/'lesson.vtt')})
     (ROOT/'evidence/embedded-html-build.json').write_text(json.dumps(receipts,indent=2)+'\n')
-    course_pages(receipts)
+    course_pages(receipts, embed_themes)
     print(f'Built {len(receipts)} single-file lessons, {sum(x["bytes"] for x in receipts)/1024/1024:.1f} MiB total')
 
 if __name__=='__main__':main()

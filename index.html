@@ -1,3 +1,231 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Algebra · GATE DA 2027</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- reading-themes:start -->
+<style id="reading-themes-style">
+:root[data-reading-theme="graphite"]{--rt-bg:#202328 !important;--rt-panel:#292d33 !important;--rt-ink:#eef0ee !important;--rt-muted:#bdc5cd !important;--rt-accent:#9ecbff !important;--rt-border:#74818f !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="slate"]{--rt-bg:#1d2834 !important;--rt-panel:#263340 !important;--rt-ink:#edf1f5 !important;--rt-muted:#b8c7d6 !important;--rt-accent:#9cccf4 !important;--rt-border:#70869c !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="forest"]{--rt-bg:#1e2b25 !important;--rt-panel:#28372f !important;--rt-ink:#edf1e8 !important;--rt-muted:#becdc0 !important;--rt-accent:#a9d3ed !important;--rt-border:#74877b !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="mocha"]{--rt-bg:#2b2421 !important;--rt-panel:#372e29 !important;--rt-ink:#f4ede3 !important;--rt-muted:#d3c1b2 !important;--rt-accent:#c2d3f3 !important;--rt-border:#938173 !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="indigo"]{--rt-bg:#242539 !important;--rt-panel:#2f3047 !important;--rt-ink:#eeedf5 !important;--rt-muted:#c5c3db !important;--rt-accent:#b9ccff !important;--rt-border:#8383a2 !important;--rt-blue:#9ecbff !important}
+:root[data-reading-theme="midnight"]{--rt-bg:#0e1219 !important;--rt-panel:#161c26 !important;--rt-ink:#d5dde6 !important;--rt-muted:#a6b3c4 !important;--rt-accent:#99bbdf !important;--rt-border:#627186 !important;--rt-blue:#adc7e6 !important}
+:root[data-reading-theme="amber"]{--rt-bg:#17130d !important;--rt-panel:#221d14 !important;--rt-ink:#e5d4b7 !important;--rt-muted:#c5b192 !important;--rt-accent:#debf88 !important;--rt-border:#8a785d !important;--rt-blue:#adc7e6 !important}
+:root[data-reading-theme="ember"]{--rt-bg:#1b1111 !important;--rt-panel:#291b1a !important;--rt-ink:#e8cebf !important;--rt-muted:#c9aaa2 !important;--rt-accent:#d9b8a0 !important;--rt-border:#8d706a !important;--rt-blue:#adc7e6 !important}
+:root[data-reading-theme="moss"]{--rt-bg:#101811 !important;--rt-panel:#19231b !important;--rt-ink:#d6dfcb !important;--rt-muted:#afc0a8 !important;--rt-accent:#b9cea6 !important;--rt-border:#6e826b !important;--rt-blue:#adc7e6 !important}
+:root[data-reading-theme="plum"]{--rt-bg:#17121d !important;--rt-panel:#221c2b !important;--rt-ink:#ded3e4 !important;--rt-muted:#bfb0ca !important;--rt-accent:#c7b7df !important;--rt-border:#806f8b !important;--rt-blue:#adc7e6 !important}
+/* The injector prepends palette declarations from themes.json. Scoped overrides
+   keep authored typography and meaningful figure geometry intact. */
+:root[data-reading-theme] {
+  color-scheme: dark !important;
+  --paper: var(--rt-bg) !important;
+  --paper-2: var(--rt-panel) !important;
+  --card: var(--rt-panel) !important;
+  --ink: var(--rt-ink) !important;
+  --ink-2: var(--rt-muted) !important;
+  --muted: var(--rt-muted) !important;
+  --graphite: var(--rt-muted) !important;
+  --graphite-2: var(--rt-muted) !important;
+  --rule: var(--rt-border) !important;
+  --rule-soft: var(--rt-border) !important;
+  --line: var(--rt-border) !important;
+  --border: var(--rt-border) !important;
+  --accent: var(--rt-accent) !important;
+  --blue: var(--rt-blue) !important;
+  --red: #efaa9f !important;
+  --green: #afd2a6 !important;
+  --blue-soft: color-mix(in srgb, var(--rt-blue) 15%, var(--rt-panel)) !important;
+  --red-soft: color-mix(in srgb, #efaa9f 15%, var(--rt-panel)) !important;
+  --green-soft: color-mix(in srgb, #afd2a6 15%, var(--rt-panel)) !important;
+  --accent-soft: color-mix(in srgb, var(--rt-accent) 15%, var(--rt-panel)) !important;
+  --on-blue: var(--rt-bg) !important;
+  --focus: var(--rt-accent) !important;
+  --highlight: color-mix(in srgb, var(--rt-accent) 20%, var(--rt-panel)) !important;
+  --grid: transparent !important;
+  --margin: transparent !important;
+  --shadow: transparent !important;
+  --stroke-grain: none !important;
+  --hl-blend: normal !important;
+}
+:root[data-reading-theme] body { background-color: var(--paper); color: var(--ink); }
+:root[data-reading-theme] a { color: var(--accent); }
+/* Hide only the notebook's known Board button while a custom theme owns color. */
+:root[data-reading-theme] [title="Switch between paper, chalkboard, and following your theme"] { display: none !important; }
+.rt-launch, .rt-dialog {
+  box-sizing: border-box;
+  color: var(--ink, #202328);
+  background: var(--card, #faf8f2);
+  border: 1px solid var(--rule, #74818f);
+  border-radius: 12px;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  letter-spacing: normal;
+}
+.rt-launch { position: fixed; z-index: 900; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); min-height: 44px; padding: 8px 14px; cursor: pointer; }
+.rt-dialog { width: min(720px, calc(100% - 24px)); max-width: calc(100% - 24px); max-height: calc(100% - 24px); padding: 24px; overflow: auto; }
+.rt-dialog::backdrop { background: #0009; }
+.rt-dialog *, .rt-dialog *::before, .rt-dialog *::after { box-sizing: border-box; }
+.rt-dialog h2 { margin: 0 0 8px; font: 650 1.4rem/1.3 system-ui, sans-serif; color: inherit; }
+.rt-dialog p { margin: 0 0 16px; font: inherit; }
+.rt-dialog fieldset { min-width: 0; margin: 0 0 18px; padding: 0; border: 0; }
+.rt-dialog legend { margin-bottom: 8px; padding: 0; font-weight: 650; }
+.rt-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.rt-card { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; min-height: 88px; padding: 10px 8px; color: var(--rt-preview-ink); background: var(--rt-preview-bg); border: 2px solid var(--rt-preview-border); border-radius: 8px; cursor: pointer; }
+.rt-card input { appearance: auto; position: static; opacity: 1; width: 24px; height: 24px; min-width: 24px; min-height: 24px; margin: 0; accent-color: var(--rt-preview-ink); }
+.rt-card .rt-aa { font: 600 1.25rem/1 Georgia, serif; }
+.rt-card .rt-name { flex-basis: 100%; font: 500 .875rem/1.3 system-ui, sans-serif; overflow-wrap: anywhere; }
+.rt-card:has(input:checked) { border-color: var(--rt-preview-ink); box-shadow: inset 0 0 0 1px var(--rt-preview-ink); }
+.rt-card:focus-within { outline: 3px solid var(--focus, #2862a7); outline-offset: 2px; }
+.rt-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.rt-actions button { min-height: 44px; padding: 8px 16px; font: inherit; color: inherit; background: var(--paper-2, #fff); border: 1px solid var(--rule, #74818f); border-radius: 6px; cursor: pointer; }
+.rt-launch:focus-visible, .rt-actions button:focus-visible { outline: 3px solid var(--focus, #2862a7); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .rt-dialog { padding: 18px; }
+  .rt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rt-card { min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rt-launch, .rt-dialog, .rt-dialog * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .rt-launch, .rt-dialog { display: none !important; }
+  :root[data-reading-theme] {
+    color-scheme: light !important;
+    --rt-bg: #ffffff !important; --rt-panel: #f3f4f5 !important;
+    --rt-ink: #202328 !important; --rt-muted: #46515c !important;
+    --rt-accent: #245a8c !important; --rt-border: #697581 !important;
+    --rt-blue: #245a8c !important; --red: #a12e28 !important;
+    --green: #276536 !important; --on-blue: #ffffff !important;
+    --red-soft: #f7e8e5 !important; --green-soft: #e7f0e5 !important;
+  }
+}
+</style>
+<script id="reading-themes-data" type="application/json">{"version":1,"palettes":[{"id":"graphite","name":"Graphite","group":"Dark","bg":"#202328","panel":"#292d33","ink":"#eef0ee","muted":"#bdc5cd","accent":"#9ecbff","border":"#74818f"},{"id":"slate","name":"Slate","group":"Dark","bg":"#1d2834","panel":"#263340","ink":"#edf1f5","muted":"#b8c7d6","accent":"#9cccf4","border":"#70869c"},{"id":"forest","name":"Forest","group":"Dark","bg":"#1e2b25","panel":"#28372f","ink":"#edf1e8","muted":"#becdc0","accent":"#a9d3ed","border":"#74877b"},{"id":"mocha","name":"Mocha","group":"Dark","bg":"#2b2421","panel":"#372e29","ink":"#f4ede3","muted":"#d3c1b2","accent":"#c2d3f3","border":"#938173"},{"id":"indigo","name":"Indigo","group":"Dark","bg":"#242539","panel":"#2f3047","ink":"#eeedf5","muted":"#c5c3db","accent":"#b9ccff","border":"#8383a2"},{"id":"midnight","name":"Midnight","group":"Night","bg":"#0e1219","panel":"#161c26","ink":"#d5dde6","muted":"#a6b3c4","accent":"#99bbdf","border":"#627186"},{"id":"amber","name":"Amber","group":"Night","bg":"#17130d","panel":"#221d14","ink":"#e5d4b7","muted":"#c5b192","accent":"#debf88","border":"#8a785d"},{"id":"ember","name":"Ember","group":"Night","bg":"#1b1111","panel":"#291b1a","ink":"#e8cebf","muted":"#c9aaa2","accent":"#d9b8a0","border":"#8d706a"},{"id":"moss","name":"Moss","group":"Night","bg":"#101811","panel":"#19231b","ink":"#d6dfcb","muted":"#afc0a8","accent":"#b9cea6","border":"#6e826b"},{"id":"plum","name":"Plum","group":"Night","bg":"#17121d","panel":"#221c2b","ink":"#ded3e4","muted":"#bfb0ca","accent":"#c7b7df","border":"#806f8b"}]}</script>
+<script id="reading-themes-script">
+/* For reviewed authored lessons. No eval, remote resources or browser storage. */
+(() => {
+  "use strict";
+  if (window.__readingThemes) return;
+  const root = document.documentElement;
+  const data = JSON.parse(document.getElementById("reading-themes-data").textContent);
+  const palettes = Object.freeze(data.palettes.map(p => Object.freeze({ ...p })));
+  const byId = new Map(palettes.map(p => [p.id, p]));
+  let current = null;
+  let dialog, launcher, status;
+  const radios = new Map();
+  const localLink = anchor => {
+    const raw = anchor.getAttribute("href");
+    if (!raw || raw.startsWith("#") || anchor.hasAttribute("download")) return null;
+    try {
+      const url = new URL(raw, document.baseURI);
+      if (!["http:", "https:", "file:"].includes(url.protocol) ||
+          url.protocol !== location.protocol || url.origin !== location.origin ||
+          !/\.html?$/i.test(url.pathname)) return null;
+      return url;
+    } catch { return null; }
+  };
+  const updateLink = anchor => {
+    const url = localLink(anchor);
+    if (!url) return;
+    if (current) url.searchParams.set("theme", current);
+    else url.searchParams.delete("theme");
+    // Absolute URLs also work when the authored page uses a <base> element.
+    if (anchor.href !== url.href) anchor.setAttribute("href", url.href);
+  };
+  const updateLinks = () => document.querySelectorAll("a[href]").forEach(updateLink);
+  const apply = (id, { updateURL = true } = {}) => {
+    if (id === "original" || id === null) id = null;
+    else if (!byId.has(id)) throw new RangeError("Unknown reading theme");
+    current = id;
+    if (id) root.dataset.readingTheme = id;
+    else delete root.dataset.readingTheme;
+    if (updateURL) {
+      const url = new URL(location.href);
+      if (id) url.searchParams.set("theme", id);
+      else url.searchParams.delete("theme");
+      try { history.replaceState(history.state, "", url); }
+      catch { /* A restrictive embed may deny URL changes; never loosen it. */ }
+    }
+    radios.forEach((input, key) => { input.checked = key === id; });
+    if (status) status.textContent = id ? `${byId.get(id).name} selected.` : "Original appearance selected.";
+    if (launcher) launcher.setAttribute("aria-label", `Reading theme: ${id ? byId.get(id).name : "Original"}`);
+    updateLinks();
+    return current;
+  };
+  Object.defineProperty(window, "__readingThemes", {
+    value: Object.freeze({ palettes, get current() { return current; }, apply }),
+    writable: false, configurable: false
+  });
+  // Runs in <head>, before lesson/board setup. CSS owns custom tokens separately
+  // from data-board, so later engine initialization cannot reset the selection.
+  const initial = new URL(location.href).searchParams.get("theme");
+  if (byId.has(initial)) apply(initial, { updateURL: false });
+  const make = (tag, attrs = {}, text) => {
+    const node = document.createElement(tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const init = () => {
+    launcher = make("button", { type: "button", class: "rt-launch", "aria-haspopup": "dialog", "aria-controls": "reading-themes-dialog" }, "Reading theme");
+    dialog = make("dialog", { id: "reading-themes-dialog", class: "rt-dialog", "aria-labelledby": "reading-themes-title", "aria-describedby": "reading-themes-note" });
+    dialog.append(make("h2", { id: "reading-themes-title" }, "Reading themes"));
+    dialog.append(make("p", { id: "reading-themes-note" }, "Change page and inline figure colors. Rendered videos and images keep their original colors."));
+    for (const group of ["Dark", "Night"]) {
+      const field = make("fieldset");
+      field.append(make("legend", {}, group));
+      const cards = make("div", { class: "rt-cards" });
+      for (const palette of palettes.filter(p => p.group === group)) {
+        const label = make("label", { class: "rt-card" });
+        label.style.setProperty("--rt-preview-bg", palette.bg);
+        label.style.setProperty("--rt-preview-ink", palette.ink);
+        label.style.setProperty("--rt-preview-border", palette.border);
+        const input = make("input", { type: "radio", name: "reading-theme", value: palette.id });
+        input.checked = current === palette.id;
+        input.addEventListener("change", () => { if (input.checked) apply(palette.id); });
+        radios.set(palette.id, input);
+        label.append(input, make("span", { class: "rt-aa", "aria-hidden": "true" }, "Aa"), make("span", { class: "rt-name" }, palette.name));
+        cards.append(label);
+      }
+      field.append(cards);
+      dialog.append(field);
+    }
+    status = make("p", { role: "status", "aria-live": "polite" });
+    status.textContent = current ? `${byId.get(current).name} selected.` : "Original appearance selected.";
+    const actions = make("div", { class: "rt-actions" });
+    const reset = make("button", { type: "button" }, "Original");
+    reset.addEventListener("click", () => apply(null));
+    const done = make("button", { type: "button" }, "Done");
+    done.addEventListener("click", () => dialog.close());
+    actions.append(reset, done);
+    dialog.append(status, actions);
+    document.body.append(launcher, dialog);
+    launcher.setAttribute("aria-label", `Reading theme: ${current ? byId.get(current).name : "Original"}`);
+    launcher.addEventListener("click", () => {
+      dialog.showModal();
+      (radios.get(current) || reset).focus();
+    });
+    dialog.addEventListener("close", () => launcher.focus());
+    updateLinks();
+    // Lesson engines can create course navigation after this initializer.
+    new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === "attributes") updateLink(record.target);
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== Node.ELEMENT_NODE) continue;
+          if (node.matches("a[href]")) updateLink(node);
+          node.querySelectorAll("a[href]").forEach(updateLink);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+    document.addEventListener("click", event => {
+      const anchor = event.target.closest?.("a[href]");
+      if (anchor) updateLink(anchor);
+    }, true);
+    window.addEventListener("popstate", () => {
+      const id = new URL(location.href).searchParams.get("theme");
+      apply(byId.has(id) ? id : null, { updateURL: false });
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
+</script>
+<!-- reading-themes:end --><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Algebra · GATE DA 2027</title><style>
 :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#242827;--line:#d7d5cb;--accent:#215d87}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.7 Charter,Georgia,serif}main{max-width:1080px;margin:auto;padding:50px 28px 70px}h1{font-size:clamp(36px,6vw,62px);line-height:1.1;max-width:22ch;margin:15px 0 25px}h2{line-height:1.3;margin-top:45px}a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:3px solid #b06a13;outline-offset:5px}.eyebrow{font:14px/1.6 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}.start{display:inline-block;padding:12px 18px;border:1px solid var(--accent);border-radius:4px;margin:15px 0}.lessons{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}.lessons li{padding:22px 0;border-top:1px solid var(--line)}.lessons li p{margin:7px 0 0;font-size:17px}.number{display:block;font:13px/1.6 system-ui,sans-serif;opacity:.7}.lessons a{font-size:23px;line-height:1.3}.note{font-size:17px;max-width:75ch}code{font-size:.87em;overflow-wrap:anywhere}.table-wrap{overflow-x:auto}table{border-collapse:collapse;font-size:17px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}p,li{overflow-wrap:anywhere}footer{margin-top:45px;border-top:1px solid var(--line);padding-top:20px}@media(max-width:650px){main{padding:32px 20px}.lessons{grid-template-columns:1fr}body{font-size:18px}}@media(prefers-color-scheme:dark){:root{--paper:#1e2c25;--ink:#f0eee5;--line:#627168;--accent:#b9d7ed}}@media print{body{background:white;color:black}main{max-width:none;padding:0}.lessons{display:block}.start{display:none}}
 </style></head><body><main><p class="eyebrow">GATE DA 2027 · Section 2</p><h1>Linear Algebra</h1><p>Twenty connected HTML lessons, from vectors to singular value decomposition. Each lesson contains its interactive visualization, HTML animation, complete explanation, optional practice, narrated video, captions and transcript.</p><a class="start" href="lessons/0001-vectors.html">Start lesson 1: Vectors and linear combinations</a><p class="note">Open a lesson and keep everything together. Required media and code are embedded in that one HTML file; you can copy it elsewhere and use it offline. Progress saving is off unless you enable it.</p><p><a href="reference/linear-algebra.html">Study reference and symbols</a> · <a href="guide/index.html">Syllabus mapping and original practice</a> · <a href="deliverables/course/index.html">Optional prerequisite map</a></p><h2>The course</h2><ol class="lessons"><li><span class="number">LESSON 01</span><a href="lessons/0001-vectors.html">Vectors and linear combinations</a><p>Build a target by scaling directions, then adding displacements.</p></li><li><span class="number">LESSON 02</span><a href="lessons/0002-vector-spaces.html">Vector spaces</a><p>Choose a set, a field and operations that stay inside the set.</p></li><li><span class="number">LESSON 03</span><a href="lessons/0003-subspaces.html">Subspaces and closure</a><p>A subset survives every linear combination, or one counterexample rejects it.</p></li><li><span class="number">LESSON 04</span><a href="lessons/0004-dependence.html">Dependence and independence</a><p>Can a nontrivial combination cancel to zero?</p></li><li><span class="number">LESSON 05</span><a href="lessons/0005-basis-dimension.html">Basis, dimension and coordinates</a><p>An independent spanning set gives every vector one address.</p></li><li><span class="number">LESSON 06</span><a href="lessons/0006-matrices-maps.html">Matrices as linear maps</a><p>The columns tell you where the input basis vectors go.</p></li><li><span class="number">LESSON 07</span><a href="lessons/0007-special-block-matrices.html">Special and partitioned matrices</a><p>Structure is useful only when dimensions and product order are preserved.</p></li><li><span class="number">LESSON 08</span><a href="lessons/0008-systems.html">Systems and solution geometry</a><p>Consistency asks whether the target belongs to the column space.</p></li><li><span class="number">LESSON 09</span><a href="lessons/0009-gaussian-elimination.html">Gaussian elimination</a><p>Reversible row operations expose pivots, contradictions and free variables.</p></li><li><span class="number">LESSON 10</span><a href="lessons/0010-rank-nullity.html">Rank and nullity</a><p>Count surviving output directions and invisible input freedoms.</p></li><li><span class="number">LESSON 11</span><a href="lessons/0011-determinants.html">Determinants and orientation</a><p>A square matrix scales signed area or volume.</p></li><li><span class="number">LESSON 12</span><a href="lessons/0012-eigenvalues.html">Eigenvalues through singular shifts</a><p>Subtract a scalar identity until a nonzero direction disappears.</p></li><li><span class="number">LESSON 13</span><a href="lessons/0013-eigenvectors-diagonalization.html">Eigenvectors and diagonalization</a><p>A basis of eigenvectors turns a map into independent scalar actions.</p></li><li><span class="number">LESSON 14</span><a href="lessons/0014-orthogonality.html">Orthogonality and orthonormal bases</a><p>Perpendicular unit directions make coordinates independent and lengths stable.</p></li><li><span class="number">LESSON 15</span><a href="lessons/0015-projections.html">Projections and least squares</a><p>Choose the attainable vector whose residual is perpendicular to the space.</p></li><li><span class="number">LESSON 16</span><a href="lessons/0016-projection-idempotent.html">Projection and idempotent matrices</a><p>Landing once on the range is different from landing perpendicularly.</p></li><li><span class="number">LESSON 17</span><a href="lessons/0017-quadratic-forms.html">Quadratic forms and definiteness</a><p>The signs in every direction decide whether the origin is a bowl, flat or saddle.</p></li><li><span class="number">LESSON 18</span><a href="lessons/0018-lu-decomposition.html">LU decomposition and pivoting</a><p>Record elimination multipliers, then reuse the factors.</p></li><li><span class="number">LESSON 19</span><a href="lessons/0019-svd.html">Singular value decomposition</a><p>Every real matrix becomes orthogonal directions, nonnegative stretches, then orthogonal directions.</p></li><li><span class="number">LESSON 20</span><a href="lessons/0020-synthesis.html">Synthesis and original exam practice</a><p>Identify the question, check hypotheses, choose a tool, then verify.</p></li></ol><footer><p>Scope: <a href="https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf">official GATE 2027 DA syllabus</a>. Independent mathematical reference: <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/">MIT OCW 18.06</a>. All lesson wording, models and GATE-style practice are original. Completing a page does not establish mastery.</p><p>Ask your tutor to go deeper, show another example, change the visualization or explain a specific step. Teaching continues in your HTML lessons.</p></footer></main></body></html>

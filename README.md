@@ -4,6 +4,8 @@ Open [the HTML course](index.html), then **Start lesson 1**. Every primary lesso
 
 The [coverage/practice guide](guide/index.html) links to these consolidated lessons. The original separate exports and [prerequisite map](deliverables/course/index.html) remain available as additional formats. They have been preserved, rather than treated as the primary delivery experience.
 
+Use **Reading theme** on the course home, each primary lesson, study reference or coverage/practice guide to choose five Dark or five Night palettes. **Original** restores the authored appearance. Your choice travels through local HTML course links and survives reload using `?theme=…`; it does not enable progress saving or write browser storage. Live models and inline static figures follow the palette. Embedded video and raster-image colors stay as rendered. The full illustrated reading remains available with JavaScript off.
+
 The scope follows the [official GATE 2027 DA syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf), saved and hashed under `sources/`. Every listed Section 2 topic is mapped to substantive explanations in [coverage.json](guide/coverage.json). This is a complete introductory route across that scope, not an exhaustive exam question bank or a claim of exam readiness.
 
 ## What is included
@@ -38,5 +40,16 @@ python3 tools/build_suite.py --phase all
 python3 /Users/prax/.agents/skills/teacher/skills/course/scripts/build_course.py . -o deliverables/course
 python3 tools/build_embedded_html.py
 ```
+
+The portable builder imports `scripts/embed_reading_themes.py` from the canonical installed Teacher at `~/.agents/skills/teacher`. To verify a reviewed Teacher candidate before installation, set `TEACHER_SKILL_DIR` to that skill's directory for the build command. The generated lessons embed the component and need no Teacher installation to open.
+
+Run the portable media/offline regression and focused theme checks in the same scoped runtime:
+
+```sh
+node tools/verify_embedded_html.mjs
+node tools/verify_reading_themes.mjs
+```
+
+The first checks all twenty isolated lesson files, playback, captions, chapters, model handoff, no-JavaScript figures and default-off persistence. The second checks all 23 primary pages for the component, exact original lesson scripts, all ten palettes at desktop/phone sizes, computed contrast, SVG colors and geometry, URL navigation, reset and keyboard behavior. Receipts and screenshots are under `evidence/reading-themes/`; protected-source and SVG comparisons are in `evidence/reading-themes-source-invariants.json`.
 
 `build_suite.py` also accepts individual `build`, `test`, `narrate`, and `export` phases and `--only` lesson slugs. Do not use final bundle pages as source inputs; pure source pages are in `deliverables/source-pages/`. Preserve prior timestamped build receipts when rebuilding.
