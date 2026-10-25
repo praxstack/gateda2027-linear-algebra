@@ -1,5 +1,5 @@
 {
-  "method": "Reviewed authored model code executed locally in Node vm. Tolerance 1e-9. No network or personal learner data.",
+  "method": "Trusted authored source executed locally in Node vm. Each invariant is evaluated. Finite numeric values checked at default, every authored step, and min/mid/max of each control. Exact branch controls snapped to their step. Tolerance 1e-9. No learner data.",
   "lessons": [
     {
       "id": "01-vectors",
@@ -21,6 +21,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "A vector records a displacement",
@@ -41,8 +43,7 @@
               "coefficients",
               "a=1, b=0"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "A scalar changes one direction",
@@ -63,8 +64,7 @@
               "coefficients",
               "a=-1, b=0"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Add by placing arrows head to tail",
@@ -85,8 +85,7 @@
               "coefficients",
               "a=1, b=1"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Reachability is called span",
@@ -107,8 +106,7 @@
               "coefficients",
               "a=2, b=-1"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -129,8 +127,7 @@
               "coefficients",
               "a=1, b=-2"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -150,6 +147,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Specify the mathematical objects",
@@ -170,8 +169,7 @@
               "closed under sum?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Why zero is unavoidable",
@@ -192,8 +190,7 @@
               "closed under sum?",
               "no"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Closure must hold for every choice",
@@ -214,8 +211,7 @@
               "closed under sum?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "The rest of the axioms still matter",
@@ -236,8 +232,7 @@
               "closed under sum?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -258,8 +253,7 @@
               "closed under sum?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -283,6 +277,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "A subspace keeps the ambient rules",
@@ -303,8 +299,7 @@
               "subspace?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Prove a line through zero passes",
@@ -325,8 +320,7 @@
               "subspace?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Reject a translated line",
@@ -347,8 +341,7 @@
               "subspace?",
               "no"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Zero alone does not suffice",
@@ -369,8 +362,7 @@
               "subspace?",
               "no"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -391,8 +383,7 @@
               "subspace?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -416,6 +407,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 9,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Detect a redundant direction",
@@ -436,8 +429,7 @@
               "independent?",
               "no"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Use the zero-relation definition",
@@ -458,8 +450,7 @@
               "independent?",
               "no"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Perturb into independence",
@@ -480,8 +471,7 @@
               "independent?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Count against the ambient dimension",
@@ -502,8 +492,7 @@
               "independent?",
               "no"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -524,8 +513,7 @@
               "independent?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -549,6 +537,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Choose independent measuring directions",
@@ -569,8 +559,7 @@
               "dimension",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Solve for the new coordinates",
@@ -591,8 +580,7 @@
               "dimension",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Why the representation is unique",
@@ -613,8 +601,7 @@
               "dimension",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Dimension counts a basis",
@@ -635,8 +622,7 @@
               "dimension",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -657,8 +643,7 @@
               "dimension",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -682,6 +667,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "A matrix combines columns",
@@ -702,8 +689,7 @@
               "shape",
               "2 × 2: R² → R²"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Columns are basis images",
@@ -724,8 +710,7 @@
               "shape",
               "2 × 2: R² → R²"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Linearity constrains the behavior",
@@ -746,8 +731,7 @@
               "shape",
               "2 × 2: R² → R²"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "A linear map may lose information",
@@ -768,8 +752,7 @@
               "shape",
               "2 × 2: R² → R²"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -790,8 +773,7 @@
               "shape",
               "2 × 2: R² → R²"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -815,6 +797,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Recognize structural promises",
@@ -835,8 +819,7 @@
               "block rule",
               "sum compatible block products"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Product order carries meaning",
@@ -857,8 +840,7 @@
               "block rule",
               "sum compatible block products"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Multiply compatible blocks",
@@ -879,8 +861,7 @@
               "block rule",
               "sum compatible block products"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Orthogonal matrices preserve geometry",
@@ -901,8 +882,7 @@
               "inverse",
               "Qᵀ"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -923,8 +903,7 @@
               "block rule",
               "sum compatible block products"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -948,6 +927,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "A system is a target request",
@@ -968,8 +949,7 @@
               "x",
               "(2, 0)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "A unique solution uses all input directions",
@@ -990,8 +970,7 @@
               "x",
               "(1, 1)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Dependent equations may agree",
@@ -1012,8 +991,7 @@
               "x",
               "see consistency"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Dependent left sides may contradict",
@@ -1034,8 +1012,7 @@
               "x",
               "see consistency"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -1056,8 +1033,7 @@
               "x",
               "see consistency"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -1081,13 +1057,15 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 9,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Keep the right side attached",
           "readouts": [
             [
-              "pivot columns",
-              "inspect 1 and 2"
+              "current operation",
+              "original augmented matrix"
             ],
             [
               "solution",
@@ -1101,15 +1079,14 @@
               "solution set",
               "unchanged"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Eliminate beneath the first pivot",
           "readouts": [
             [
-              "pivot columns",
-              "1 and 2"
+              "current operation",
+              "R₂ ← R₂ − 2R₁"
             ],
             [
               "solution",
@@ -1123,15 +1100,14 @@
               "solution set",
               "unchanged"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Back-substitute or reduce further",
           "readouts": [
             [
-              "pivot columns",
-              "1 and 2"
+              "current operation",
+              "R₁ ← R₁ − R₂"
             ],
             [
               "solution",
@@ -1145,15 +1121,14 @@
               "solution set",
               "unchanged"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Read exceptional rows correctly",
           "readouts": [
             [
-              "pivot columns",
-              "1 and 2"
+              "current operation",
+              "R₂ ← R₂ − 2R₁"
             ],
             [
               "solution",
@@ -1167,15 +1142,14 @@
               "solution set",
               "unchanged"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
           "readouts": [
             [
-              "pivot columns",
-              "1 and 2"
+              "current operation",
+              "R₁ ← R₁ − R₂"
             ],
             [
               "solution",
@@ -1189,8 +1163,7 @@
               "solution set",
               "unchanged"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -1214,6 +1187,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 9,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Rank counts reachable directions",
@@ -1234,8 +1209,7 @@
               "free variables",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Nullity counts invisible inputs",
@@ -1256,8 +1230,7 @@
               "free variables",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Use rank-nullity with column count",
@@ -1278,8 +1251,7 @@
               "free variables",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "One new direction removes one freedom",
@@ -1300,8 +1272,7 @@
               "free variables",
               "1"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -1322,8 +1293,7 @@
               "free variables",
               "1"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -1347,6 +1317,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 9,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Follow the unit square",
@@ -1367,8 +1339,7 @@
               "invertible?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Collapse means singularity",
@@ -1389,8 +1360,7 @@
               "invertible?",
               "no"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Sign tracks orientation",
@@ -1411,8 +1381,7 @@
               "invertible?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Products multiply volume scales",
@@ -1433,8 +1402,7 @@
               "invertible?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -1455,8 +1423,7 @@
               "invertible?",
               "yes"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -1480,6 +1447,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 9,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Seek directions that only scale",
@@ -1500,8 +1469,7 @@
               "characteristic",
               "(2−λ)(t−λ)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Build the characteristic equation",
@@ -1522,8 +1490,7 @@
               "characteristic",
               "(2−λ)(t−λ)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Trace and determinant are checks",
@@ -1544,8 +1511,7 @@
               "characteristic",
               "(2−λ)(t−λ)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Repeated roots require more work",
@@ -1566,8 +1532,7 @@
               "characteristic",
               "(2−λ)(t−λ)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -1588,8 +1553,7 @@
               "characteristic",
               "(2−λ)(t−λ)"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -1617,6 +1581,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "An eigenspace is a kernel",
@@ -1637,8 +1603,7 @@
               "A v",
               "(2, 2)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Build a basis of eigenvectors",
@@ -1659,8 +1624,7 @@
               "A v",
               "(-2, 2)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Repeated roots can be defective",
@@ -1681,8 +1645,7 @@
               "A v",
               "(3, 2)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "The field changes the answer",
@@ -1703,8 +1666,7 @@
               "A v",
               "(-1, 0)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -1725,8 +1687,7 @@
               "A v",
               "(2, 2)"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -1750,6 +1711,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 9,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "The dot product measures alignment",
@@ -1767,11 +1730,10 @@
               "yes"
             ],
             [
-              "det Q",
-              "1"
+              "basis angle",
+              "30 degrees"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Normalize without changing direction",
@@ -1789,11 +1751,10 @@
               "yes"
             ],
             [
-              "det Q",
-              "1"
+              "basis angle",
+              "45 degrees"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "A square orthogonal matrix preserves geometry",
@@ -1811,11 +1772,10 @@
               "yes"
             ],
             [
-              "det Q",
-              "1"
+              "basis angle",
+              "60 degrees"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Rectangular orthonormal columns differ",
@@ -1833,11 +1793,10 @@
               "yes"
             ],
             [
-              "det Q",
-              "1"
+              "basis angle",
+              "0 degrees"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -1855,11 +1814,10 @@
               "yes"
             ],
             [
-              "det Q",
-              "1"
+              "basis angle",
+              "45 degrees"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -1883,6 +1841,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Drop the perpendicular",
@@ -1903,8 +1863,7 @@
               "u · residual",
               "0"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Derive the line formula",
@@ -1925,8 +1884,7 @@
               "u · residual",
               "0"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Generalize to a column space",
@@ -1947,8 +1905,7 @@
               "u · residual",
               "0"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Separate exact solutions from best fits",
@@ -1969,8 +1926,7 @@
               "u · residual",
               "0"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -1991,8 +1947,7 @@
               "u · residual",
               "0"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -2020,6 +1975,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Projection means doing it twice changes nothing",
@@ -2040,8 +1997,7 @@
               "P(Pb)",
               "(1, 0)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Orthogonal projections add symmetry",
@@ -2062,8 +2018,7 @@
               "P(Pb)",
               "(1, 0)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "An idempotent matrix may be oblique",
@@ -2084,8 +2039,7 @@
               "P(Pb)",
               "(3, 0)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Eigenvalues are zero or one",
@@ -2106,8 +2060,7 @@
               "P(Pb)",
               "(-1, 0)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -2128,8 +2081,7 @@
               "P(Pb)",
               "(-1, 0)"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -2157,6 +2109,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 15,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "A quadratic form returns a scalar",
@@ -2177,8 +2131,7 @@
               "point (x,y)",
               "(1, 1)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Only the symmetric part contributes",
@@ -2199,8 +2152,7 @@
               "point (x,y)",
               "(1, 0)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Distinguish definite and semidefinite",
@@ -2221,8 +2173,7 @@
               "point (x,y)",
               "(0, 1)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Opposite signs create a saddle",
@@ -2243,8 +2194,7 @@
               "point (x,y)",
               "(1, 1)"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -2265,8 +2215,7 @@
               "point (x,y)",
               "(1, -1)"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -2290,6 +2239,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 9,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Elimination has a factorization behind it",
@@ -2310,8 +2261,7 @@
               "det A",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Solve two triangular systems",
@@ -2332,8 +2282,7 @@
               "det A",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "A zero pivot can require a swap",
@@ -2354,8 +2303,7 @@
               "det A",
               "-2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "State the limits of LU claims",
@@ -2376,8 +2324,7 @@
               "det A",
               "-2"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -2398,8 +2345,7 @@
               "det A",
               "2"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -2427,6 +2373,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 12,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Separate direction changes from stretches",
@@ -2444,11 +2392,10 @@
               "1"
             ],
             [
-              "A = U Σ Vᵀ",
-              "rotate, scale, rotate"
+              "output axis angle",
+              "30 degrees"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Connect to AᵀA",
@@ -2466,11 +2413,10 @@
               "2"
             ],
             [
-              "A = U Σ Vᵀ",
-              "rotate, scale, rotate"
+              "output axis angle",
+              "45 degrees"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Rank is the count of positive stretches",
@@ -2488,11 +2434,10 @@
               "0"
             ],
             [
-              "A = U Σ Vᵀ",
-              "rotate, scale, rotate"
+              "output axis angle",
+              "30 degrees"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Approximation discards smaller stretches",
@@ -2510,11 +2455,10 @@
               "1.5"
             ],
             [
-              "A = U Σ Vᵀ",
-              "rotate, scale, rotate"
+              "output axis angle",
+              "60 degrees"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original GATE-style practice",
@@ -2532,11 +2476,10 @@
               "0"
             ],
             [
-              "A = U Σ Vᵀ",
-              "rotate, scale, rotate"
+              "output axis angle",
+              "0 degrees"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     },
@@ -2564,6 +2507,8 @@
           "pass": true
         }
       ],
+      "finiteStateCases": 9,
+      "finiteStates": true,
       "stepReadouts": [
         {
           "title": "Start with shape and the actual question",
@@ -2584,8 +2529,7 @@
               "solution set",
               "affine line"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original worked problem: classify a system",
@@ -2606,8 +2550,7 @@
               "solution set",
               "empty"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original worked problem: distinguish projections",
@@ -2628,8 +2571,7 @@
               "solution set",
               "affine line"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Original worked problem: connect spectra and forms",
@@ -2650,8 +2592,7 @@
               "solution set",
               "one point"
             ]
-          ],
-          "finite": true
+          ]
         },
         {
           "title": "Optional mixed practice and where next",
@@ -2672,8 +2613,7 @@
               "solution set",
               "one point"
             ]
-          ],
-          "finite": true
+          ]
         }
       ]
     }

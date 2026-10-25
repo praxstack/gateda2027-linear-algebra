@@ -1,0 +1,28 @@
+{
+  "scopeSource": "../sources/DA_GATE2027_Syllabus.pdf",
+  "sourceSHA256": "2e9fed7ac0f70331c8777852ed8a1d880d2206b1dac8f741a5c925ea24bc8b0e",
+  "section": "2: Linear Algebra",
+  "questionProvenance": "All questions original GATE-style, never represented as official past questions.",
+  "coverage": [
+    {"officialTopic":"Vector space","lessons":["02-vector-spaces","05-basis-dimension"],"mechanism":"Field and operations; zero, closure, inherited axioms; basis coordinates and dimension."},
+    {"officialTopic":"Subspaces","lessons":["03-subspaces","10-rank-nullity"],"mechanism":"Universal combination test, homogeneous kernels, affine and nonlinear counterexamples."},
+    {"officialTopic":"Linear dependence and independence of vectors","lessons":["01-vectors","04-dependence","05-basis-dimension"],"mechanism":"Nontrivial zero relation, redundant span, independent spanning basis, unique coordinates."},
+    {"officialTopic":"Matrices","lessons":["06-matrices-maps","07-special-block-matrices"],"mechanism":"Dimensions, column combinations, basis images, composition and structural properties."},
+    {"officialTopic":"Projection matrix","lessons":["15-projections","16-projection-idempotent"],"mechanism":"Perpendicular residual, full-column-rank formula and symmetric idempotence; oblique counterexample."},
+    {"officialTopic":"Orthogonal matrix","lessons":["07-special-block-matrices","14-orthogonality"],"mechanism":"QᵀQ=I, inverse transpose, preserved inner products, determinant±1 and rectangular distinction."},
+    {"officialTopic":"Idempotent matrix","lessons":["16-projection-idempotent"],"mechanism":"P²=P, range/kernel decomposition, eigenvalues0/1, trace/rank and oblique projections."},
+    {"officialTopic":"Partition matrix and their properties","lessons":["07-special-block-matrices"],"mechanism":"Compatible block row/column sizes, ordered block multiplication, dimensioned inverse example."},
+    {"officialTopic":"Quadratic forms","lessons":["17-quadratic-forms","20-synthesis"],"mechanism":"Symmetric part, directional signs, positive/negative definite and semidefinite, indefinite and zero cases."},
+    {"officialTopic":"Systems of linear equations and solutions","lessons":["08-systems","09-gaussian-elimination","20-synthesis"],"mechanism":"Row constraints and column reachability; augmented rank, unique/infinite/empty solution sets."},
+    {"officialTopic":"Gaussian elimination","lessons":["09-gaussian-elimination","18-lu-decomposition"],"mechanism":"Reversible row operations, echelon/reduced forms, back substitution, pivot and contradiction rows."},
+    {"officialTopic":"Eigenvalues and eigenvectors","lessons":["12-eigenvalues","13-eigenvectors-diagonalization"],"mechanism":"Singular shifts, nonzero eigenvectors, zero-inclusive eigenspaces, multiplicities, complex roots and similarity."},
+    {"officialTopic":"Determinant","lessons":["11-determinants","12-eigenvalues"],"mechanism":"Oriented volume scaling, singularity, operation bookkeeping, products, eigenvalue product."},
+    {"officialTopic":"Rank","lessons":["10-rank-nullity","19-svd","20-synthesis"],"mechanism":"Image basis and pivots; row/column rank, surviving singular directions."},
+    {"officialTopic":"Nullity","lessons":["10-rank-nullity","19-svd"],"mechanism":"Kernel basis, free inputs, rank-nullity with column count, zero singular directions."},
+    {"officialTopic":"Projections","lessons":["15-projections","16-projection-idempotent"],"mechanism":"Nearest attainable vector, perpendicular residual, least squares and pseudoinverse."},
+    {"officialTopic":"LU decomposition","lessons":["18-lu-decomposition"],"mechanism":"Stored elimination multipliers, triangular solves, PA=LU, zero-pivot invertible example and singular limits."},
+    {"officialTopic":"Singular value decomposition","lessons":["19-svd","20-synthesis"],"mechanism":"Every real m×n matrix; AᵀA roots, full/compact shapes, rank, sign ambiguity, approximation errors and pseudoinverse."}
+  ],
+  "prerequisiteBridges": ["01-vectors", "05-basis-dimension", "13-eigenvectors-diagonalization", "14-orthogonality"],
+  "evidenceBoundary": "This file maps authored coverage. Runtime, media, export and subjective visual verification are separate delivery evidence."
+}
