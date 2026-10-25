@@ -24,6 +24,13 @@ def reading_theme_embedder():
     spec.loader.exec_module(module)
     return module.embed_reading_themes
 
+def validate_svg_urls(value, path, *, embedded_fonts=False):
+    """Allow local SVG fragments, plus fonts only in reviewed CSS."""
+    for url in re.findall(r'url\(\s*[\"\x27]?([^\)\"\x27]+)', value, re.I):
+        url = url.strip()
+        if not url.startswith('#') and not (embedded_fonts and url.startswith('data:font/')):
+            raise ValueError(f'External SVG URL reference: {path}')
+
 def inline_svg(path, label, variant):
     """Inline only this course's reviewed, passive authored SVG snapshots.
 
@@ -46,13 +53,13 @@ def inline_svg(path, label, variant):
             local = name.rsplit('}',1)[-1].lower()
             if local.startswith('on') or (local in {'href','src'} and not value.startswith('#')):
                 raise ValueError(f'Active/external SVG attribute {name}: {path}')
+            if local != 'style':
+                validate_svg_urls(value, path)
         css = (element.text or '') if tag == 'style' else ''
         css += element.attrib.get('style','')
         if re.search(r'@import|expression\s*\(|javascript:', css, re.I):
             raise ValueError(f'Active SVG CSS: {path}')
-        for url in re.findall(r'url\(\s*[\"\x27]?([^\)\"\x27]+)', css, re.I):
-            if not url.startswith(('#','data:font/')):
-                raise ValueError(f'External SVG CSS reference: {path}')
+        validate_svg_urls(css, path, embedded_fonts=True)
     def remove_cached_paint(match):
         value = re.sub(r'(^|(?<=;))\s*(?:color|fill|stroke)\s*:[^;]*;?', '', match.group(1), flags=re.I)
         return f'style="{value}"'
